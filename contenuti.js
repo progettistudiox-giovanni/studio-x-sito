@@ -600,48 +600,176 @@ window.SITO = {
       },
       "cartella": "celio",
       "copertina": "viste-piazza",
+      "colonne": [
+        {
+          "titolo": {
+            "it": "Disegni architettonici",
+            "en": "Architectural drawings"
+          },
+          "immagini": [
+            "disegno-masterplan",
+            "inquadramento",
+            "disegno-assonometria-celio",
+            "disegno-pianta-ipogea",
+            "pianta-terra",
+            "disegno-pianta-primo",
+            "disegno-coperture-sezione",
+            "assonometria",
+            "sezioni",
+            "viste-sezione",
+            "viste-piazza",
+            "vista-fotoinserimento"
+          ]
+        },
+        {
+          "titolo": {
+            "it": "Lavoro analogico",
+            "en": "Analogue work"
+          },
+          "immagini": [
+            "schizzo-1",
+            "schizzo-2",
+            "schizzo-3",
+            "schizzo-4",
+            "schizzo-5",
+            "modello-1",
+            "modello-2"
+          ]
+        }
+      ],
       "immagini": [
         [
-          "viste-piazza",
+          "disegno-masterplan",
           1600,
-          1065,
-          "Vista dello spazio aperto verso il Colosseo",
-          "View of the open space towards the Colosseum"
-        ],
-        [
-          "viste-sezione",
-          1600,
-          860,
-          "Sezione prospettica",
-          "Perspective section"
+          1528,
+          "",
+          ""
         ],
         [
           "inquadramento",
           1600,
           1136,
-          "Planimetria del Colosseo e del Celio",
-          "Site plan of the Colosseum and the Celio"
+          "",
+          ""
+        ],
+        [
+          "disegno-assonometria-celio",
+          1600,
+          1600,
+          "",
+          ""
+        ],
+        [
+          "disegno-pianta-ipogea",
+          1600,
+          497,
+          "",
+          ""
         ],
         [
           "pianta-terra",
           1600,
           1136,
-          "Pianta del piano terra",
-          "Ground floor plan"
+          "",
+          ""
+        ],
+        [
+          "disegno-pianta-primo",
+          1600,
+          494,
+          "",
+          ""
+        ],
+        [
+          "disegno-coperture-sezione",
+          1600,
+          534,
+          "",
+          ""
         ],
         [
           "assonometria",
           924,
           1600,
-          "Esploso assonometrico",
-          "Exploded axonometric view"
+          "",
+          ""
         ],
         [
           "sezioni",
           1507,
           1600,
-          "Sezioni prospettiche",
-          "Perspective sections"
+          "",
+          ""
+        ],
+        [
+          "viste-sezione",
+          1600,
+          860,
+          "",
+          ""
+        ],
+        [
+          "viste-piazza",
+          1600,
+          1065,
+          "",
+          ""
+        ],
+        [
+          "vista-fotoinserimento",
+          1600,
+          705,
+          "",
+          ""
+        ],
+        [
+          "schizzo-1",
+          1019,
+          456,
+          "",
+          ""
+        ],
+        [
+          "schizzo-2",
+          1019,
+          534,
+          "",
+          ""
+        ],
+        [
+          "schizzo-3",
+          1600,
+          363,
+          "",
+          ""
+        ],
+        [
+          "schizzo-4",
+          977,
+          1439,
+          "",
+          ""
+        ],
+        [
+          "schizzo-5",
+          1019,
+          624,
+          "",
+          ""
+        ],
+        [
+          "modello-1",
+          1090,
+          1090,
+          "",
+          ""
+        ],
+        [
+          "modello-2",
+          1280,
+          710,
+          "",
+          ""
         ]
       ],
       "copertinaRitaglio": [
@@ -653,12 +781,19 @@ window.SITO = {
       ],
       "mappa": "https://earth.google.com/web/search/Celio%2C%20Roma",
       "alta": [
-        "viste-piazza",
-        "viste-sezione",
+        "disegno-masterplan",
         "inquadramento",
+        "disegno-assonometria-celio",
+        "disegno-pianta-ipogea",
         "pianta-terra",
+        "disegno-pianta-primo",
+        "disegno-coperture-sezione",
         "assonometria",
-        "sezioni"
+        "sezioni",
+        "viste-sezione",
+        "viste-piazza",
+        "vista-fotoinserimento",
+        "schizzo-3"
       ]
     },
     {
