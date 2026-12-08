@@ -825,81 +825,221 @@ window.SITO = {
       ]
     },
     {
-      "id": "casa-crinale",
+      "id": "veio",
       "socio": "parroccini",
       "titolo": {
-        "it": "Casa sul crinale a Scandriglia",
-        "en": "House on the ridge in Scandriglia"
+        "it": "Parco archeologico di Veio",
+        "en": "Veio Archaeological Park"
       },
       "luogo": {
-        "it": "Scandriglia",
-        "en": "Scandriglia"
+        "it": "Veio, Roma",
+        "en": "Veio, Rome"
       },
-      "anno": 2020,
+      "anno": 2024,
       "tipologia": {
-        "it": "Residenziale",
-        "en": "Residential"
+        "it": "[Tipologia]",
+        "en": "[Type]"
       },
       "stato": {
         "it": "Universitario",
         "en": "Academic"
       },
       "contesto": {
-        "it": "Laboratorio di Progettazione I, Sapienza Università di Roma",
-        "en": "Design Studio I, Sapienza Università di Roma"
+        "it": "Laboratorio di sintesi, Sapienza Università di Roma",
+        "en": "Synthesis Studio, Sapienza Università di Roma"
       },
-      "docenti": "Anna Giovannelli",
+      "docenti": "[Docenti]",
       "descrizione": {
-        "it": "Progetto per una villa di campagna su un crinale di montagna, nei pressi del Convento di San Nicola. Il progetto assume come principio fondativo l'accentuata e inospitale conformazione del suolo, cercando di trasformarla nel punto di forza della composizione. Un sistema di percorsi pedonali, intervallato da soste panoramiche, conduce verso la casa attraverso il bosco. La villa è composta da un piano terra che si staglia sul versante e da un piano ipogeo con le camere da letto. Un sentiero all'aperto porta a una piccola dependance, pensata come luogo di riflessione.",
-        "en": "Design for a country villa on a mountain ridge, near the Convent of San Nicola. The project takes the steep, inhospitable shape of the ground as its founding principle and tries to make it the strength of the composition. A system of footpaths, punctuated by panoramic stops, leads to the house through the woods. The villa has a ground floor standing out against the slope and a basement level with the bedrooms. An open-air path leads to a small annexe, conceived as a place for reflection."
+        "it": "[Descrizione del progetto, da scrivere con Pietro]",
+        "en": "[Project description, to be written with Pietro]"
       },
-      "cartella": "casa-crinale",
-      "copertina": "modello-alto",
+      "cartella": "veio",
+      "copertina": "disegno-masterplan-territorio",
+      "colonne": [
+        {
+          "titolo": {
+            "it": "Disegni architettonici",
+            "en": "Architectural drawings"
+          },
+          "immagini": [
+            "disegno-masterplan-territorio",
+            "disegno-masterplan",
+            "disegno-pianta",
+            "disegno-esploso",
+            "disegno-sezione-1",
+            "disegno-sezione-3",
+            "disegno-sezione-4",
+            "vista-1",
+            "vista-2",
+            "vista-3",
+            "vista-4"
+          ]
+        },
+        {
+          "titolo": {
+            "it": "Lavoro analogico",
+            "en": "Analogue work"
+          },
+          "immagini": [
+            "processo",
+            "modello-1",
+            "modello-2",
+            "modello-3",
+            "modello-4",
+            "sito-1",
+            "sito-2"
+          ]
+        }
+      ],
       "immagini": [
         [
-          "modello-alto",
-          1011,
-          1007,
-          "Modello visto dall'alto",
-          "Model seen from above"
-        ],
-        [
-          "modello-bosco",
-          1009,
-          469,
-          "Modello, la casa tra gli alberi",
-          "Model, the house among the trees"
-        ],
-        [
-          "planimetria",
-          718,
-          1035,
-          "Planimetria",
-          "Site plan"
-        ],
-        [
-          "modello-pendio",
-          867,
+          "disegno-masterplan-territorio",
           1600,
-          "Modello, il versante",
-          "Model, the slope"
+          1113,
+          "",
+          ""
         ],
         [
-          "modello-viste",
+          "disegno-masterplan",
+          1097,
           1600,
-          990,
-          "Modello, tre viste dall'alto",
-          "Model, three views from above"
+          "",
+          ""
         ],
         [
-          "assonometria",
-          921,
-          1263,
-          "Assonometria",
-          "Axonometric view"
+          "disegno-pianta",
+          1600,
+          1480,
+          "",
+          ""
+        ],
+        [
+          "disegno-esploso",
+          1189,
+          1600,
+          "",
+          ""
+        ],
+        [
+          "disegno-sezione-1",
+          1600,
+          460,
+          "",
+          ""
+        ],
+        [
+          "disegno-sezione-3",
+          1600,
+          498,
+          "",
+          ""
+        ],
+        [
+          "disegno-sezione-4",
+          1600,
+          349,
+          "",
+          ""
+        ],
+        [
+          "vista-1",
+          1600,
+          902,
+          "",
+          ""
+        ],
+        [
+          "vista-2",
+          1240,
+          793,
+          "",
+          ""
+        ],
+        [
+          "vista-3",
+          1240,
+          793,
+          "",
+          ""
+        ],
+        [
+          "vista-4",
+          1240,
+          793,
+          "",
+          ""
+        ],
+        [
+          "processo",
+          1370,
+          1258,
+          "",
+          ""
+        ],
+        [
+          "modello-1",
+          1600,
+          902,
+          "",
+          ""
+        ],
+        [
+          "modello-2",
+          1600,
+          1319,
+          "",
+          ""
+        ],
+        [
+          "modello-3",
+          1600,
+          306,
+          "",
+          ""
+        ],
+        [
+          "modello-4",
+          589,
+          1142,
+          "",
+          ""
+        ],
+        [
+          "sito-1",
+          589,
+          890,
+          "",
+          ""
+        ],
+        [
+          "sito-2",
+          1200,
+          1600,
+          "",
+          ""
         ]
       ],
-      "mappa": "https://earth.google.com/web/search/Scandriglia%20RI"
+      "copertinaRitaglio": [
+        "copertina",
+        1600,
+        1200,
+        "",
+        ""
+      ],
+      "alta": [
+        "disegno-masterplan-territorio",
+        "disegno-masterplan",
+        "disegno-pianta",
+        "disegno-esploso",
+        "disegno-sezione-1",
+        "disegno-sezione-3",
+        "disegno-sezione-4",
+        "vista-1",
+        "modello-1",
+        "modello-2",
+        "modello-3",
+        "sito-2"
+      ]
     },
     {
       "id": "quadraro",

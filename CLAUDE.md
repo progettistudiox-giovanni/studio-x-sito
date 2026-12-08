@@ -19,6 +19,8 @@ Questo file è per chi modifica il codice (Claude compreso): leggerlo prima di t
   e salva `contenuti.js` su GitHub con una chiave personale che resta nel browser. Riscrive `contenuti.js` con `JSON.stringify(…, null, 2)`:
   mantenere lo stesso formato (intestazione di commento + `window.SITO = {…};`) se si modifica il file a mano.
   Nell'array `immagini` le foto (nomi che iniziano con foto, modello, viste, copertina) e i disegni sono due colonne separate: conta l'ordine dentro ciascun gruppo.
+- Campo `colonne` di un progetto (Palermo, Veio): due colonne con `titolo` it/en e l'elenco `immagini` in ordine (centro, poi destra).
+  Senza il campo, foto al centro e disegni a destra. Didascalie vuote dove l'autore non ne ha date.
 - `comune.js` e `sito.js`: il motore. `stile.css`: la grafica. `img/<cartella>/`: immagini in webp, con la versione `-480` e,
   dove serve, `-alta` (elencata nel campo `alta` del progetto).
 
