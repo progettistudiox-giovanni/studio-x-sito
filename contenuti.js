@@ -22,8 +22,8 @@ window.SITO = {
     "en": "{nome} is an architecture practice based in Rome, founded by Alessandro Ghersi, Pietro Parroccini and Giovanni Telve."
   },
   "avvisoProgetti": {
-    "it": "Sono progetti universitari individuali, svolti prima della fondazione dello studio.",
-    "en": "These are individual university projects, carried out before the practice was founded."
+    "it": "",
+    "en": ""
   },
   "approccio": {
     "it": "[Approccio dello studio: 3-5 righe scritte da voi]",
