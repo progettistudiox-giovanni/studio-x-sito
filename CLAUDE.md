@@ -15,6 +15,10 @@ Questo file è per chi modifica il codice (Claude compreso): leggerlo prima di t
 - `contenuti.js`: tutti i testi e i dati. Per aggiornare il sito si modifica solo questo file. Il nome dello studio sta nel campo `nome`
   e nei testi si scrive `{nome}`.
 - Ciò che è tra [parentesi quadre] è un segnaposto: con `mostraSegnaposto: false` resta nascosto.
+- `modifica.html`: pagina di modifica (non collegata dal sito, `noindex`). Modifica testi, ordine di foto e progetti e copertine,
+  e salva `contenuti.js` su GitHub con una chiave personale che resta nel browser. Riscrive `contenuti.js` con `JSON.stringify(…, null, 2)`:
+  mantenere lo stesso formato (intestazione di commento + `window.SITO = {…};`) se si modifica il file a mano.
+  Nell'array `immagini` le foto (nomi che iniziano con foto, modello, viste, copertina) e i disegni sono due colonne separate: conta l'ordine dentro ciascun gruppo.
 - `comune.js` e `sito.js`: il motore. `stile.css`: la grafica. `img/<cartella>/`: immagini in webp, con la versione `-480` e,
   dove serve, `-alta` (elencata nel campo `alta` del progetto).
 

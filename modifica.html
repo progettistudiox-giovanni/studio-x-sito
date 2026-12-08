@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Modifica il sito</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<style>
+/* Pagina di modifica: cambia solo contenuti.js. Non è collegata dal sito. */
+:root{--fg:#111;--g:#767676;--l:#e4e4e4;--v:#f5f5f5;--ok:#1a7f37;--err:#b42318;--att:#FFE45C}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--fg);background:#fff}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:#fff;border:1px solid var(--l);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--fg)}
+button.pri{background:var(--fg);color:#fff;border-color:var(--fg)}
+button.pri:disabled{background:#999;border-color:#999;cursor:default}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--l);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 16px}
+header h1{font-size:15px;font-weight:600;margin:0 8px 0 0}
+#stato{color:var(--g);flex:1;min-width:160px}
+#stato.mod{color:var(--fg)}#stato.ok{color:var(--ok)}#stato.err{color:var(--err)}
+.corpo{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 54px)}
+nav{border-right:1px solid var(--l);padding:12px 8px;position:sticky;top:54px;align-self:start;max-height:calc(100vh - 54px);overflow:auto}
+nav a{display:block;padding:6px 8px;border-radius:6px;color:inherit;text-decoration:none}
+nav a:hover{background:var(--v)}nav a.on{background:var(--fg);color:#fff}
+nav a .g{display:block;font-size:12px;color:var(--g)}nav a.on .g{color:#ccc}
+nav .tit{font-size:12px;color:var(--g);padding:12px 8px 4px;text-transform:uppercase;letter-spacing:.04em}
+main{padding:20px 24px 80px;max-width:1100px}
+h2{font-size:20px;font-weight:600;margin:0 0 4px}
+h3{font-size:15px;font-weight:600;margin:28px 0 8px}
+.nota{color:var(--g);margin:4px 0 12px}
+.campo{margin:10px 0}
+.campo>label{display:block;font-size:12px;color:var(--g);margin-bottom:3px}
+.bi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bi>div{position:relative}
+.bi span{position:absolute;top:6px;right:8px;font-size:11px;color:var(--g);pointer-events:none}
+textarea,input[type=text]{width:100%;border:1px solid var(--l);border-radius:6px;padding:6px 28px 6px 8px;resize:none;overflow:hidden;background:#fff;line-height:1.4}
+input[type=text]{padding-right:8px}
+textarea:focus,input:focus{outline:none;border-color:var(--fg)}
+textarea.avv,input.avv{background:#fff8d6;border-color:#d4a300}
+.foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.card{border:1px solid var(--l);border-radius:8px;padding:6px;background:#fff;cursor:grab;position:relative}
+.card.trasc{opacity:.35}.card.sopra{outline:2px solid var(--fg)}
+.card .im{aspect-ratio:4/3;background:var(--v);border-radius:4px;overflow:hidden;position:relative}
+.card img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.card .n{position:absolute;top:6px;left:6px;background:var(--fg);color:#fff;border-radius:10px;font-size:12px;padding:1px 7px}
+.card .cop{position:absolute;top:6px;right:6px;background:var(--att);border-radius:10px;font-size:11px;padding:1px 7px}
+.card .ctr{display:flex;gap:4px;margin:6px 0}
+.card .ctr button{padding:2px 8px}.card .ctr .sp{flex:1}
+.bi.didasc{grid-template-columns:1fr;gap:4px;margin-top:4px}
+.card textarea{font-size:12px;margin-top:4px;padding-right:24px}
+.card .file{font-size:11px;color:var(--g)}
+.riga{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.voce{border:1px solid var(--l);border-radius:8px;padding:8px 10px;margin:8px 0}
+.voce .riga input{width:140px}
+.avvisi{background:#fff8d6;border:1px solid #d4a300;border-radius:8px;padding:8px 12px;margin:0 0 16px}
+.avvisi:empty{display:none}
+dialog{border:1px solid var(--l);border-radius:10px;max-width:560px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.3)}
+dialog ol{padding-left:20px}dialog li{margin:4px 0}
+dialog input{width:100%;border:1px solid var(--l);border-radius:6px;padding:8px;margin:8px 0}
+code{background:var(--v);padding:0 4px;border-radius:4px}
+@media(max-width:800px){
+  .corpo{grid-template-columns:1fr}
+  nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--l);display:flex;overflow-x:auto;gap:4px}
+  nav .tit{display:none}nav a{white-space:nowrap}nav a .g{display:inline;margin-left:4px}
+  .bi{grid-template-columns:1fr}main{padding:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Modifica il sito</h1>
+  <span id="stato">Caricamento…</span>
+  <a href="./" target="_blank"><button type="button">Apri il sito</button></a>
+  <button type="button" id="scarica" title="Scarica contenuti.js da caricare a mano">Scarica file</button>
+  <button type="button" id="annulla">Annulla modifiche</button>
+  <button type="button" class="pri" id="salva" disabled>Salva e pubblica</button>
+</header>
+<div class="corpo">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<dialog id="dlgToken">
+  <h2>Collegare GitHub (una volta sola)</h2>
+  <p>Per pubblicare, questa pagina salva <code>contenuti.js</code> nel repository. Serve una chiave di GitHub, che resta solo in questo browser.</p>
+  <ol>
+    <li>Entra su GitHub con l'account dello studio <b>progettistudiox-giovanni</b>.</li>
+    <li>Apri <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained token → Generate new token</a>.</li>
+    <li>Nome a piacere, scadenza a scelta. <i>Repository access</i>: <b>Only select repositories</b> → <code>studio-x-sito</code>.</li>
+    <li><i>Permissions</i> → <i>Repository permissions</i> → <b>Contents: Read and write</b>.</li>
+    <li>Genera, copia la chiave e incollala qui sotto.</li>
+  </ol>
+  <input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
+  <div class="riga" style="justify-content:flex-end">
+    <button type="button" id="tokAnnulla">Annulla</button>
+    <button type="button" class="pri" id="tokOk">Salva chiave e pubblica</button>
+  </div>
+  <p class="nota">Per scollegare questo browser: <a href="#" id="tokVia">cancella la chiave</a>.</p>
+</dialog>
+
+<script>
+(function(){
+const REPO='progettistudiox-giovanni/studio-x-sito', FILE='contenuti.js', RAMO='main';
+const API='https://api.github.com/repos/'+REPO+'/contents/'+FILE;
+const ePhoto=i=>/^(foto|modello|viste|copertina)/.test(i[0]);   // stessa regola di sito.js
+const $=s=>document.querySelector(s);
+const el=(tag,attr,...figli)=>{const e=document.createElement(tag);for(const k in attr||{}){if(k==='on')for(const ev in attr.on)e.addEventListener(ev,attr.on[ev]);else if(k in e&&k!=='list')e[k]=attr[k];else e.setAttribute(k,attr[k])}figli.flat().forEach(f=>f!=null&&e.append(f));return e};
+
+let S=null, testa='', originale='', sha=null, sezione='generale';
+let token=''; try{token=localStorage.getItem('ghToken')||''}catch(e){}
+
+/* ── lettura e scrittura del file ── */
+const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const b64enc=t=>{const by=new TextEncoder().encode(t);let s='';for(let i=0;i<by.length;i+=0x8000)s+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(s)};
+function leggi(testo){
+  const k=testo.indexOf('window.SITO = ');
+  if(k<0)throw new Error('formato di contenuti.js non riconosciuto');
+  const w={};new Function('window',testo)(w);
+  testa=testo.slice(0,k);return w.SITO;
+}
+const scrivi=()=>testa+'window.SITO = '+JSON.stringify(S,null,2)+';\n';
+async function daGitHub(){
+  const r=await fetch(API+'?ref='+RAMO+'&t='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},cache:'no-store'});
+  if(!r.ok)throw Object.assign(new Error('GitHub '+r.status),{status:r.status});
+  const j=await r.json();return {testo:b64dec(j.content),sha:j.sha};
+}
+async function carica(){
+  let testo;
+  if(token){try{const g=await daGitHub();testo=g.testo;sha=g.sha}catch(e){sha=null}}
+  if(!testo){const r=await fetch(FILE+'?t='+Date.now(),{cache:'no-store'});testo=await r.text()}
+  S=leggi(testo);originale=scrivi();
+  if(originale!==testo)originale=testo; // se il file era scritto a mano, il primo salvataggio lo riformatta
+  disegna();aggiorna();
+}
+
+/* ── stato in alto ── */
+const cambiato=()=>S&&scrivi()!==originale;
+function stato(msg,cls){const s=$('#stato');s.textContent=msg;s.className=cls||''}
+function aggiorna(){
+  const c=cambiato();$('#salva').disabled=!c;
+  if(c)stato('Modifiche non salvate','mod');else if(!$('#stato').classList.contains('ok'))stato('Nessuna modifica');
+  avvisi();
+}
+window.addEventListener('beforeunload',e=>{if(cambiato()){e.preventDefault();e.returnValue=''}});
+
+/* ── campi ── */
+function cresci(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+function controlla(t){t.classList.toggle('avv',/—/.test(t.value));t.title=/—/.test(t.value)?'Contiene il trattino lungo (—): nel sito non si usa':''}
+function area(obj,k,lab){
+  const t=el('textarea',{rows:1,value:obj[k]??'',on:{input(){obj[k]=t.value;cresci(t);controlla(t);aggiorna()}}});
+  requestAnimationFrame(()=>{cresci(t);controlla(t)});
+  return lab?el('div',{},t,el('span',{},lab)):t;
+}
+function bi(obj,k,label){
+  if(!obj[k]||typeof obj[k]!=='object')obj[k]={it:'',en:''};
+  return el('div',{className:'campo'},el('label',{},label),el('div',{className:'bi'},area(obj[k],'it','IT'),area(obj[k],'en','EN')));
+}
+function riga(obj,k,label,num){
+  const i=el('input',{type:'text',value:obj[k]??'',on:{input(){obj[k]=num&&/^\d+$/.test(i.value)?+i.value:i.value;controlla(i);aggiorna()}}});
+  return el('div',{className:'campo'},el('label',{},label),i);
+}
+function spunta(obj,k,label){
+  const c=el('input',{type:'checkbox',checked:!!obj[k],on:{change(){if(c.checked)obj[k]=true;else delete obj[k];aggiorna()}}});
+  return el('div',{className:'campo'},el('label',{style:'color:inherit;font-size:14px'},c,' '+label));
+}
+
+/* ── navigazione ── */
+const socio=id=>S.soci.find(s=>s.id===id);
+function disegnaNav(){
+  const n=$('#nav');n.replaceChildren();
+  const voce=(id,txt,sub)=>el('a',{href:'#',className:id===sezione?'on':'',on:{click(e){e.preventDefault();sezione=id;disegna();scrollTo(0,0)}}},txt,sub?el('span',{className:'g'},sub):null);
+  n.append(voce('generale','Testi generali'),el('div',{className:'tit'},'Persone'));
+  S.soci.forEach(s=>n.append(voce('s-'+s.id,s.nome)));
+  n.append(el('div',{className:'tit'},'Progetti'));
+  S.progetti.forEach((p,i)=>n.append(voce('p-'+p.id,(i+1)+'. '+(p.titolo&&p.titolo.it||p.id),(socio(p.socio)||{}).nome)));
+}
+function disegna(){
+  disegnaNav();const m=$('#main');m.replaceChildren(el('div',{className:'avvisi',id:'avvisi'}));
+  if(sezione==='generale')generale(m);
+  else if(sezione.startsWith('s-'))persona(m,socio(sezione.slice(2)));
+  else progetto(m,S.progetti.find(p=>'p-'+p.id===sezione));
+  avvisi();
+}
+
+/* ── sezioni ── */
+function generale(m){
+  m.append(el('h2',{},'Testi generali'),
+    el('p',{className:'nota'},'Nei testi {nome} diventa il nome dello studio. Il testo tra [parentesi quadre] è un segnaposto e non si vede finché il segnaposto è nascosto.'),
+    riga(S,'nome','Nome dello studio'),
+    bi(S,'presentazione','Presentazione'),
+    bi(S,'avvisoProgetti','Avviso sopra i progetti'),
+    bi(S,'approccio','Approccio dello studio'),
+    spunta(S,'mostraSegnaposto','Mostra i segnaposto in giallo'));
+}
+function persona(m,s){
+  m.append(el('h2',{},s.nome),riga(s,'nome','Nome e cognome'));
+  for(const k in s){if(['id','nome','cv'].includes(k))continue;const v=s[k];
+    if(v&&typeof v==='object'&&!Array.isArray(v)&&'it' in v)m.append(bi(s,k,k==='bio'?'Biografia':k));
+    else if(typeof v==='string')m.append(riga(s,k,k));}
+  (s.cv||[]).forEach(sez=>{
+    const box=el('div',{});
+    m.append(el('h3',{},(sez.titolo&&sez.titolo.it)||'CV'),bi(sez,'titolo','Titolo della sezione'),box);
+    const voci=()=>{box.replaceChildren();sez.voci.forEach((v,i)=>{
+      box.append(el('div',{className:'voce'},
+        el('div',{className:'riga'},el('label',{className:'nota',style:'margin:0'},'Anni'),
+          (()=>{const a=el('input',{type:'text',value:v.anni||'',on:{input(){v.anni=a.value;aggiorna()}}});return a})(),
+          el('span',{style:'flex:1'}),
+          el('button',{type:'button',title:'Sposta su',on:{click(){if(i>0){sez.voci.splice(i-1,0,sez.voci.splice(i,1)[0]);voci();aggiorna()}}}},'↑'),
+          el('button',{type:'button',title:'Sposta giù',on:{click(){if(i<sez.voci.length-1){sez.voci.splice(i+1,0,sez.voci.splice(i,1)[0]);voci();aggiorna()}}}},'↓'),
+          el('button',{type:'button',title:'Elimina la voce',on:{click(){if(confirm('Eliminare questa voce?')){sez.voci.splice(i,1);voci();aggiorna()}}}},'Elimina')),
+        bi(v,'testo','Ruolo o titolo'),bi(v,'dove','Ente e città')))});
+      box.append(el('button',{type:'button',on:{click(){sez.voci.push({anni:'',testo:{it:'',en:''},dove:{it:'',en:''}});voci();aggiorna()}}},'+ Aggiungi voce'))};
+    voci();
+  });
+}
+function progetto(m,p){
+  const i=S.progetti.indexOf(p);
+  m.append(el('div',{className:'riga'},el('h2',{style:'flex:1'},(p.titolo.it||p.id)),
+    el('button',{type:'button',title:'Sposta prima nella griglia',on:{click(){if(i>0){S.progetti.splice(i-1,0,S.progetti.splice(i,1)[0]);disegna();aggiorna()}}}},'↑ prima'),
+    el('button',{type:'button',title:'Sposta dopo nella griglia',on:{click(){if(i<S.progetti.length-1){S.progetti.splice(i+1,0,S.progetti.splice(i,1)[0]);disegna();aggiorna()}}}},'↓ dopo')),
+    el('p',{className:'nota'},(socio(p.socio)||{}).nome+' · posizione '+(i+1)+' di '+S.progetti.length+' nella griglia'));
+  m.append(bi(p,'titolo','Titolo'),bi(p,'luogo','Luogo'),riga(p,'anno','Anno',true),bi(p,'tipologia','Tipologia'),bi(p,'stato','Stato'),
+    bi(p,'contesto','Contesto'),bi(p,'docenti','Docenti'),bi(p,'descrizione','Descrizione'));
+  if('mappa' in p)m.append(riga(p,'mappa','Link alla posizione (Google Earth)'));
+  m.append(spunta(p,'coperturaIntera','Copertina intera su fondo nero (senza ritaglio)'));
+  const foto=p.immagini.filter(ePhoto),dis=p.immagini.filter(i=>!ePhoto(i));
+  const box1=el('div',{className:'foto'}),box2=el('div',{className:'foto'});
+  const salvaOrdine=()=>{p.immagini=[...foto,...dis];aggiorna()};
+  const ridisegna=()=>{lista(box1,foto);lista(box2,dis)};
+  function lista(box,arr){
+    box.replaceChildren();
+    arr.forEach((im,k)=>{
+      const sposta=d=>{const j=k+d;if(j<0||j>=arr.length)return;arr.splice(j,0,arr.splice(k,1)[0]);salvaOrdine();ridisegna()};
+      const c=el('div',{className:'card',draggable:true},
+        el('div',{className:'im'},el('img',{src:'img/'+p.cartella+'/'+im[0]+'-480.webp',alt:'',loading:'lazy'}),el('span',{className:'n'},String(k+1)),p.copertina===im[0]?el('span',{className:'cop'},'Copertina'):null),
+        el('div',{className:'ctr'},
+          el('button',{type:'button',title:'Sposta prima',on:{click:()=>sposta(-1)}},'←'),
+          el('button',{type:'button',title:'Sposta dopo',on:{click:()=>sposta(1)}},'→'),
+          el('span',{className:'sp'}),
+          p.copertina===im[0]?null:el('button',{type:'button',title:'Usa come copertina nella griglia',on:{click(){p.copertina=im[0];aggiorna();ridisegna()}}},'Copertina')),
+        el('div',{className:'file'},im[0]),
+        (()=>{const o={it:im[3],en:im[4]};const t1=area(o,'it','IT'),t2=area(o,'en','EN');
+          [t1,t2].forEach(d=>d.querySelector('textarea').addEventListener('input',()=>{im[3]=o.it;im[4]=o.en;aggiorna()}));return el('div',{className:'bi didasc'},t1,t2)})());
+      c.addEventListener('dragstart',e=>{c.classList.add('trasc');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(k));box._da=k});
+      c.addEventListener('dragend',()=>c.classList.remove('trasc'));
+      c.addEventListener('dragover',e=>{if(box._da==null)return;e.preventDefault();c.classList.add('sopra')});
+      c.addEventListener('dragleave',()=>c.classList.remove('sopra'));
+      c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('sopra');const da=box._da;box._da=null;if(da==null||da===k)return;arr.splice(k,0,arr.splice(da,1)[0]);salvaOrdine();ridisegna()});
+      c.querySelectorAll('textarea,button').forEach(x=>x.addEventListener('mousedown',()=>c.draggable=false));
+      c.addEventListener('mouseup',()=>c.draggable=true);c.addEventListener('mouseleave',()=>c.draggable=true);
+      box.append(c);
+    });
+  }
+  m.append(el('h3',{},'Immagini (foto e modelli)'),
+    el('p',{className:'nota'},'Trascina le schede o usa le frecce. Questo è l\'ordine della colonna "Immagini" nella pagina del progetto e del visore.'+(p.copertinaRitaglio?' Attenzione: nella griglia questo progetto usa un ritaglio a parte ('+p.copertinaRitaglio[0]+'), quindi la copertina scelta qui si vede solo sul telefono, in cima alla scheda.':'')),box1,
+    el('h3',{},'Disegni'),el('p',{className:'nota'},'Ordine della colonna "Disegni". Il primo disegno è quello che compare passando sopra la copertina nella griglia.'),box2);
+  ridisegna();
+}
+
+/* ── controlli delle regole del sito ── */
+function avvisi(){
+  const a=$('#avvisi');if(!a||!S)return;const out=[];
+  const ord=S.soci.map(s=>s.id);
+  if(S.progetti.some((p,i)=>p.socio!==ord[i%ord.length]))out.push('L\'ordine dei progetti non segue più la regola '+S.soci.map(s=>s.nome.split(' ').pop()).join(', ')+' ripetuto.');
+  const n={};S.progetti.forEach(p=>n[p.socio]=(n[p.socio]||0)+1);if(new Set(Object.values(n)).size>1)out.push('Le persone non hanno lo stesso numero di progetti.');
+  if(/—/.test(scrivi()))out.push('C\'è almeno un trattino lungo (—): il campo è evidenziato in giallo.');
+  a.replaceChildren(...out.map(t=>el('div',{},t)));
+}
+
+/* ── salvataggio ── */
+async function pubblica(){
+  if(!token){$('#token').value='';$('#dlgToken').showModal();return}
+  const b=$('#salva');b.disabled=true;stato('Salvataggio…');
+  try{
+    const g=await daGitHub();
+    if(g.testo!==originale&&!confirm('Il file sul sito è cambiato da quando hai aperto questa pagina (forse una modifica fatta altrove). Salvando, le tue modifiche lo sostituiscono. Continuare?')){aggiorna();stato('Salvataggio annullato');return}
+    const nuovo=scrivi();
+    const r=await fetch(API,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify({message:'Modifiche ai contenuti dalla pagina di modifica',content:b64enc(nuovo),sha:g.sha,branch:RAMO})});
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw Object.assign(new Error(j.message||('GitHub '+r.status)),{status:r.status})}
+    const j=await r.json();sha=j.content.sha;originale=nuovo;
+    stato('Salvato. Il sito si aggiorna in circa un minuto.','ok');aggiorna();
+  }catch(e){
+    if(e.status===401||e.status===403||e.status===404){try{localStorage.removeItem('ghToken')}catch(_){}token='';stato('La chiave di GitHub non funziona o non ha i permessi: ricollegala.','err');}
+    else stato('Errore nel salvataggio: '+e.message,'err');
+    b.disabled=false;
+  }
+}
+$('#salva').onclick=pubblica;
+$('#tokOk').onclick=()=>{const v=$('#token').value.trim();if(!v)return;token=v;try{localStorage.setItem('ghToken',v)}catch(e){}$('#dlgToken').close();pubblica()};
+$('#tokAnnulla').onclick=()=>$('#dlgToken').close();
+$('#tokVia').onclick=e=>{e.preventDefault();try{localStorage.removeItem('ghToken')}catch(_){}token='';$('#dlgToken').close();stato('Chiave cancellata da questo browser')};
+$('#annulla').onclick=()=>{if(!cambiato()||confirm('Annullare tutte le modifiche non salvate?')){S=leggi(originale);disegna();aggiorna();stato('Modifiche annullate')}};
+$('#scarica').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([scrivi()],{type:'text/javascript'})),download:'contenuti.js'});a.click()};
+
+carica().catch(e=>stato('Impossibile leggere contenuti.js: '+e.message,'err'));
+})();
+</script>
+</body>
+</html>
