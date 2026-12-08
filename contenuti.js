@@ -907,56 +907,123 @@ window.SITO = {
       },
       "cartella": "livraria",
       "copertina": "modello-1",
+      "colonne": [
+        {
+          "titolo": {
+            "it": "Disegni architettonici",
+            "en": "Architectural drawings"
+          },
+          "immagini": [
+            "pianta",
+            "prospetto-sezione",
+            "sezione-dettaglio"
+          ]
+        },
+        {
+          "titolo": {
+            "it": "Lavoro analogico",
+            "en": "Analogue work"
+          },
+          "immagini": [
+            "modello-4",
+            "modello-1",
+            "modello-5",
+            "modello-3",
+            "modello-6",
+            "diagramma-1",
+            "diagramma-2",
+            "diagramma-3"
+          ]
+        }
+      ],
       "immagini": [
         [
-          "modello-1",
-          1489,
-          1117,
-          "Modello visto dall'alto",
-          "Model seen from above"
+          "pianta",
+          1600,
+          1309,
+          "",
+          ""
+        ],
+        [
+          "prospetto-sezione",
+          1600,
+          1074,
+          "",
+          ""
+        ],
+        [
+          "sezione-dettaglio",
+          1600,
+          499,
+          "",
+          ""
         ],
         [
           "modello-4",
           1600,
           1200,
-          "Modello, interno verso la scala",
-          "Model, interior towards the stair"
+          "",
+          ""
+        ],
+        [
+          "modello-1",
+          1489,
+          1117,
+          "",
+          ""
         ],
         [
           "modello-5",
           1496,
           1122,
-          "Modello, il patio",
-          "Model, the patio"
+          "",
+          ""
         ],
         [
-          "pianta",
-          1600,
-          1295,
-          "Pianta del piano terra",
-          "Ground floor plan"
+          "modello-3",
+          1524,
+          1143,
+          "",
+          ""
         ],
         [
-          "sezioni",
-          1600,
-          1139,
-          "Prospetto e sezione",
-          "Elevation and section"
+          "modello-6",
+          1493,
+          1120,
+          "",
+          ""
         ],
         [
-          "schizzi",
+          "diagramma-1",
           1600,
-          916,
-          "Schizzi di sezione e dettagli",
-          "Section sketches and details"
+          1600,
+          "",
+          ""
+        ],
+        [
+          "diagramma-2",
+          1600,
+          1131,
+          "",
+          ""
+        ],
+        [
+          "diagramma-3",
+          1600,
+          1600,
+          "",
+          ""
         ]
       ],
       "mappa": "https://earth.google.com/web/search/Rua%20dos%20Lusiadas%2C%20Maputo",
       "alta": [
-        "modello-4",
         "pianta",
-        "sezioni",
-        "schizzi"
+        "prospetto-sezione",
+        "sezione-dettaglio",
+        "modello-4",
+        "diagramma-1",
+        "diagramma-2",
+        "diagramma-3"
       ]
     },
     {

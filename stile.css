@@ -61,9 +61,8 @@ header nav a:hover{color:var(--fg)}
 footer{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;color:var(--grigio);padding-block:10px 16px;border-top:1px solid var(--linea)}
 @media(max-width:900px){
   .solo-m{display:block}
-  .col.foto figure:first-of-type{display:none}
-  .col.foto figure+figure{margin-top:0}
-  .col.foto figure:nth-of-type(n+3){margin-top:24px}
+  .col.foto figure.cop:first-of-type{display:none}
+  .col.foto figure.cop:first-of-type+figure{margin-top:0}
   .col.unica{display:none}
   .scheda{grid-template-columns:minmax(0,1fr)}.col{border-left:0;border-top:1px solid var(--linea)}.col:first-child{border-top:0}
       }
