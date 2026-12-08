@@ -95,7 +95,7 @@ window.SITO = {
                 "en": "Landscape architect"
               },
               "dove": {
-                "it": "VAMS Ingegneria S.r.l., Roma",
+                "it": "VAMS Ingegneria, Roma",
                 "en": "VAMS Ingegneria S.r.l., Rome"
               }
             },
