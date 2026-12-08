@@ -22,8 +22,8 @@ window.SITO = {
     "en": "{nome} is an architecture practice based in Rome, founded by Alessandro Ghersi, Pietro Parroccini and Giovanni Telve."
   },
   "avvisoProgetti": {
-    "it": "",
-    "en": ""
+    "it": "Sono progetti universitari individuali, svolti prima della fondazione dello studio.",
+    "en": "These are individual university projects, carried out before the practice was founded."
   },
   "approccio": {
     "it": "[Approccio dello studio: 3-5 righe scritte da voi]",
@@ -95,7 +95,7 @@ window.SITO = {
                 "en": "Landscape architect"
               },
               "dove": {
-                "it": "VAMS Ingegneria, Roma",
+                "it": "VAMS Ingegneria S.r.l., Roma",
                 "en": "VAMS Ingegneria S.r.l., Rome"
               }
             },
@@ -129,7 +129,7 @@ window.SITO = {
       "id": "parroccini",
       "nome": "Pietro Parroccini",
       "bio": {
-        "it": "Si interessa ai processi di progetto, dalle nuove costruzioni alla riconversione di edifici dismessi attraverso il riuso adattivo, dalla composizione al dettaglio costruttivo. Predilige strumenti che permettono di guardare forme e spazi da punti di vista diversi: il disegno a mano, i modelli fisici, la modellazione tridimensionale.",
+        "it": "Si interessa ai processi di progetto, dalle nuove costruzioni alla riconversione di edifici dismessi attraverso, dalla composizione al dettaglio costruttivo. Predilige strumenti che permettono di guardare forme e spazi da punti di vista diversi: il disegno a mano, i modelli fisici, la modellazione tridimensionale.",
         "en": "He is interested in design processes, from new construction to the conversion of disused buildings through adaptive reuse, and from composition to construction detail. He favours tools that let him look at form and space from different points of view: hand drawing, physical models, three-dimensional modelling."
       },
       "cv": [
@@ -232,7 +232,7 @@ window.SITO = {
       "id": "telve",
       "nome": "Giovanni Telve",
       "bio": {
-        "it": "Architetto nato a Roma nel 2001, laureato con lode alla Sapienza Università di Roma con periodi di studio a Monaco di Baviera e Darmstadt. Collabora attualmente per Supervoid.",
+        "it": "Nato a Roma nel 2001, unisce una formazione scientifica con un interesse per la comunicazione visiva e compositiva. Lavora sovrapponendo il disegno a mano con ",
         "en": "He is interested in the relationship between urban space and social relationships. His approach starts from an understanding of place and values context and its identity; he pays close attention to the graphic and visual representation of a project and supports participatory design processes that listen to everyone involved."
       },
       "cv": [
