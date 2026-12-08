@@ -29,7 +29,7 @@ const CUR={prev:segno('prev',20)+', w-resize',next:segno('next',20)+', e-resize'
 (function(){const st=document.documentElement.style;st.setProperty('--cur-arrow',segno('arrow',17)+', default');st.setProperty('--cur-hand',segno('plus',16)+', pointer');st.setProperty('--cur-plus',segno('plus',16)+', zoom-in');st.setProperty('--cur-out',segno('out',15)+', pointer');st.setProperty('--cur-prev',segno('prev',16)+', w-resize');st.setProperty('--cur-next',segno('next',16)+', e-resize')})();
 
 /* ── Pagine ── */
-const testa=r=>'<header class="lato"><a href="#">'+esc(S.nome)+'</a><nav aria-label="Menu"><a href="#studio"'+(r==='studio'?' aria-current="page"':'')+'>'+t('studio')+'</a></nav><button class="lingua" id="lng" aria-label="Cambia lingua">'+(it()?'<b>IT</b> / EN':'IT / <b>EN</b>')+'</button></header>';
+const testa=r=>'<header class="lato"><a href="#">'+esc(S.nome)+'</a><nav aria-label="Menu"></nav><button class="lingua" id="lng" aria-label="Cambia lingua">'+(it()?'<b>IT</b> / EN':'IT / <b>EN</b>')+'</button></header>';
 const piede=()=>'<footer class="lato"><span>© '+S.anno+' '+esc(S.nome)+'. '+t('diritti')+'</span></footer>';
 const disegnoHover=p=>gruppi(p)[1][0];
 const griglia=()=>'<div class="griglia lato">'+U.reali().map((p,n)=>{const d=disegnoHover(p);return '<a class="voce" data-g="'+n+'" href="#p-'+p.id+'"><div class="media'+(p.coperturaIntera?' intera':'')+'">'+U.img(p,U.cop(p),'(max-width:700px) 100vw, 33vw')+(d?U.img(p,d,'(max-width:700px) 100vw, 33vw','alt').replace(/alt="[^"]*"/,'alt=""'):'')+'</div><div class="cap"><span>'+testo(p.titolo)+'</span><span class="a">'+p.anno+'</span><span class="g">'+testo(p.luogo)+'</span><span class="g">'+esc(U.socio(p.socio).nome)+'</span></div></a>'}).join('')+'</div>';
