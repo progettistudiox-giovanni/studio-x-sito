@@ -115,8 +115,6 @@ header{transition:transform .2s}
 body.hdr-hide header{transform:translateY(-100%)}
 @media(max-width:760px){.riga{grid-template-columns:minmax(0,1fr) auto}.riga>span.nasc{display:none}}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
-.lb-dx{display:flex;gap:14px;flex:none}
-#lb-link{pointer-events:auto;color:var(--grigio)}#lb-link:hover{color:var(--fg)}
 #lb-info{align-items:baseline}
 #lb-cap{min-width:0}
 
@@ -132,3 +130,11 @@ body.hdr-hide header{transform:translateY(-100%)}
 .presenta.avviso{padding-top:0}
 @media(max-width:700px){.persone{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(prefers-reduced-motion:reduce){.persona .apri{transition:none}}
+/* Biografie aperte: righe comuni ai tre (nome, biografia, Formazione, Esperienze, freccia), così le sezioni stanno alla stessa altezza e resta bianco sotto i testi più corti. */
+@media(min-width:701px){
+  .persone.aperte .persona{align-self:stretch;grid-row:span 5;grid-template-rows:subgrid;row-gap:8px}
+  .persone.aperte .piu{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:16px}
+  .persone.aperte .piu .cv{display:contents}
+  .persone.aperte .sez{padding-top:10px;border-top:1px solid var(--linea)}
+  .persone.aperte .apri{align-self:start}
+}

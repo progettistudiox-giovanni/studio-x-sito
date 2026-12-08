@@ -13,7 +13,7 @@ const it=()=>U.lingua()==='it';
 const hasHover=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
 const quiet=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const proj=id=>U.reali().find(x=>x.id===id);
-const parole={it:{immagini:'Immagini',indice:'Indice',cronologia:'Cronologia',disegni:'Disegni',chiudi:'Chiudi',visore:'Immagini del progetto',copia:'Copia link',copiato:'Copiato',vista:'Vista dei progetti',mappa:'Apri la posizione'},en:{immagini:'Images',indice:'Index',cronologia:'Timeline',disegni:'Drawings',chiudi:'Close',visore:'Project images',copia:'Copy link',copiato:'Copied',vista:'Project view',mappa:'Open the location'}};
+const parole={it:{immagini:'Immagini',indice:'Indice',cronologia:'Cronologia',disegni:'Disegni',chiudi:'Chiudi',visore:'Immagini del progetto',vista:'Vista dei progetti',mappa:'Apri la posizione'},en:{immagini:'Images',indice:'Index',cronologia:'Timeline',disegni:'Drawings',chiudi:'Close',visore:'Project images',vista:'Project view',mappa:'Open the location'}};
 const w=k=>parole[U.lingua()][k];
 let vista='immagini';try{vista=localStorage.getItem('vista')||'immagini'}catch(e){}
 if(vista==='cronologia')vista='immagini';   // vista Cronologia tolta per ora: il codice resta, basta rimetterla nell'elenco delle viste
@@ -65,11 +65,10 @@ function anteprime(){cur.hidden=true;
 
 /* ── Immagini aperte ── */
 const lb=document.createElement('div');lb.id='lb';lb.tabIndex=-1;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
-lb.innerHTML='<img id="lb-img" alt=""><button id="lb-x"><svg viewBox="-0.1 -0.1 1.2 1.2" aria-hidden="true"><path d="M0 1 L1 0 M0 0 L1 1"/></svg></button><div id="lb-info"><span id="lb-cap"></span><span class="lb-dx"><button id="lb-link" hidden></button><span id="lb-n"></span></span></div>';
+lb.innerHTML='<img id="lb-img" alt=""><button id="lb-x"><svg viewBox="-0.1 -0.1 1.2 1.2" aria-hidden="true"><path d="M0 1 L1 0 M0 0 L1 1"/></svg></button><div id="lb-info"><span id="lb-cap"></span><span id="lb-n"></span></div>';
 document.body.appendChild(lb);lb.style.cursor=CUR.close;
 const lbI=$('lb-img');let lista=[],pos=0,aperta=false,fuoco=null,ultimoMouse=null,sotto=null;
 let progetto=null,inCronologia=false,cambiato=false;   // progetto: immagini con link proprio; null per le copertine della griglia
-const paginaPropria=()=>{try{return window.self===window.top}catch(e){return false}};
 const listaProgetto=p=>[...gruppi(p)[0],...gruppi(p)[1]].map(i=>({p,i}));
 const hashImg=()=>'#p-'+progetto.id+'-img-'+(pos+1);
 const Z={z:1,x:0,y:0};
@@ -81,14 +80,11 @@ function zoomA(cx,cy,nz){nz=Math.max(1,Math.min(6,nz));if(nz===1){azzera();retur
 /* Alta risoluzione: i file "nome-alta.webp" dei nomi elencati nel campo "alta" del progetto si caricano solo ingrandendo. */
 let gettone=0;
 function caricaAlta(){const e=lista[pos];if(!e||!e.p.alta||!e.p.alta.includes(e.i[0])||e.alta)return;e.alta=true;const g=gettone,im=new Image(),src='img/'+e.p.cartella+'/'+e.i[0]+'-alta.webp';im.onload=()=>{if(g===gettone&&aperta)lbI.src=src};im.src=src}
-function disegna(){azzera();gettone++;const e=lista[pos];e.alta=false;lbI.src=srcDi(e);const c=it()?e.i[3]:e.i[4];lbI.alt=c||'';$('lb-cap').textContent=U.L(e.p.titolo)+'. '+(c||'');$('lb-n').textContent=lista.length>1?(pos+1)+' / '+lista.length:'';
-  const b=$('lb-link');b.hidden=!(progetto&&paginaPropria());b.textContent=w('copia')}
+function disegna(){azzera();gettone++;const e=lista[pos];e.alta=false;lbI.src=srcDi(e);const c=it()?e.i[3]:e.i[4];lbI.alt=c||'';$('lb-cap').textContent=U.L(e.p.titolo)+'. '+(c||'');$('lb-n').textContent=lista.length>1?(pos+1)+' / '+lista.length:''}
+// Si scorre solo dentro lo stesso progetto: dopo l'ultima immagine si ricomincia dalla prima (e viceversa).
 function vai(d){
-  if(!progetto){pos=(pos+d+lista.length)%lista.length;disegna();return}
-  const n=pos+d;
-  if(n>=0&&n<lista.length)pos=n;
-  else{const r=U.reali(),k=r.indexOf(progetto),q=r[(k+(n<0?r.length-1:1))%r.length];progetto=q;lista=listaProgetto(q);pos=n<0?lista.length-1:0}
-  cambiato=true;disegna();location.replace(hashImg())}
+  pos=(pos+d+lista.length)%lista.length;disegna();
+  if(progetto){cambiato=true;location.replace(hashImg())}}
 function apri(l,i,da,p){progetto=p||null;cambiato=false;inCronologia=false;lista=l;pos=i;cur.hidden=true;disegna();aperta=true;lb.classList.add('open');document.body.classList.add('lb-open');lb.setAttribute('aria-label',w('visore'));$('lb-x').setAttribute('aria-label',w('chiudi'));
   fuoco=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;lb.focus({preventScroll:true});
   const th=da&&da.querySelector('img');if(!th||quiet())return;const from=th.getBoundingClientRect();
@@ -100,7 +96,6 @@ const apriEl=el=>{
   if(el.matches('.voce')){const r=U.reali();apri(r.map(p=>({p,i:U.cop(p)})),+el.dataset.g,el);return}
   const p=proj(el.closest('.scheda').dataset.p),l=listaProgetto(p);
   apri(l,l.findIndex(e=>e.i===p.immagini[+el.dataset.i]),el,p);inCronologia=true;location.hash=hashImg().slice(1)};
-$('lb-link').addEventListener('click',e=>{e.stopPropagation();const b=e.currentTarget;navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{b.textContent=w('copiato')}).catch(()=>{})});
 let mosso=false,pan=null;
 lb.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey)zoomA(e.clientX,e.clientY,Z.z*Math.exp(-Math.max(-25,Math.min(25,e.deltaY))*.012));else if(Z.z>1){Z.x-=e.deltaX;Z.y-=e.deltaY;limita();applica()}},{passive:false});
 lb.addEventListener('mousedown',e=>{mosso=false;if(Z.z>1){pan={x:e.clientX-Z.x,y:e.clientY-Z.y,sx:e.clientX,sy:e.clientY};lbI.classList.add('afferra');e.preventDefault()}});
@@ -108,7 +103,7 @@ addEventListener('mousemove',e=>{ultimoMouse=[e.clientX,e.clientY];if(!pan)retur
 addEventListener('mouseup',()=>{pan=null;lbI.classList.remove('afferra')});
 const meta=e=>{const r=lbI.getBoundingClientRect();return e.clientX<r.left+r.width/2?-1:1};
 lbI.addEventListener('mousemove',e=>{lbI.style.cursor=Z.z>1?(pan?'grabbing':'grab'):lista.length>1?(meta(e)<0?CUR.prev:CUR.next):CUR.close});
-lb.addEventListener('click',e=>{if(mosso){mosso=false;return}if(e.target===lbI){if(Z.z>1)return;if(lista.length>1)vai(meta(e));else chiudi();return}if(e.target.closest('#lb-link'))return;chiudi()});
+lb.addEventListener('click',e=>{if(mosso){mosso=false;return}if(e.target===lbI){if(Z.z>1)return;if(lista.length>1)vai(meta(e));else chiudi();return}chiudi()});
 let tx=null,ty=0,giu=false,piz=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 lb.addEventListener('touchstart',e=>{lbI.style.transition='';if(e.touches.length===2){tx=null;giu=false;pan=null;piz={d:dist(e.touches),z:Z.z};return}if(Z.z>1){pan={x:e.touches[0].clientX-Z.x,y:e.touches[0].clientY-Z.y,sx:e.touches[0].clientX,sy:e.touches[0].clientY,t:e.target};tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY;giu=false},{passive:true});
 lb.addEventListener('touchmove',e=>{if(piz&&e.touches.length===2){zoomA((e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2,piz.z*dist(e.touches)/piz.d);return}if(pan&&e.touches.length===1){Z.x=e.touches[0].clientX-pan.x;Z.y=e.touches[0].clientY-pan.y;limita();applica();return}if(tx===null)return;const dx=e.touches[0].clientX-tx,dy=e.touches[0].clientY-ty;if(!giu&&dy>12&&dy>Math.abs(dx)*1.5)giu=true;if(giu){const d=Math.max(0,dy);lbI.style.transform='translateY('+d+'px)';lb.style.opacity=String(Math.max(.4,1-d/500))}},{passive:true});
@@ -167,7 +162,10 @@ function daRotta(){const h=location.hash.slice(1),m=rottaImg(h);
   if(aperta)chiudiVista();
   apri(l,n,null,p)}
 addEventListener('hashchange',daRotta);mostra();daRotta();
-app.addEventListener('click',e=>{const b=e.target.closest('.persona .apri');if(!b)return;const p=b.closest('.persona'),c=$(b.getAttribute('aria-controls')),ap=!p.classList.contains('aperta');p.classList.toggle('aperta',ap);c.hidden=!ap;b.setAttribute('aria-expanded',ap)});
+// La freccia apre insieme biografia e CV di tutti e tre, allineati riga per riga (su telefono, una colonna sola, apre solo quella persona).
+app.addEventListener('click',e=>{const b=e.target.closest('.persona .apri');if(!b)return;const ap=!b.closest('.persona').classList.contains('aperta'),tutte=!matchMedia('(max-width:700px)').matches;
+  app.querySelectorAll('.persona').forEach(p=>{if(!tutte&&p!==b.closest('.persona'))return;const x=p.querySelector('.apri');p.classList.toggle('aperta',ap);$(x.getAttribute('aria-controls')).hidden=!ap;x.setAttribute('aria-expanded',ap)});
+  const pp=app.querySelector('.persone');pp&&pp.classList.toggle('aperte',!!app.querySelector('.persona.aperta'))});
 U.ridisegna=()=>mostra(true);
 // Modifica sul posto: con ?modifica nell'indirizzo si carica modifica-live.js (testi scrivibili sulla pagina e salvataggio su GitHub).
 if(/[?&]modifica\b/.test(location.search)){const sc=document.createElement('script');sc.src='modifica-live.js?v='+Date.now();document.body.appendChild(sc)}
