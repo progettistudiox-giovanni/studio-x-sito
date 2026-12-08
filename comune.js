@@ -9,7 +9,7 @@
   };
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const L=x=>x&&typeof x==='object'&&!Array.isArray(x)?x[lingua]:x;
-  const testo=x=>esc(String(L(x)).split('{nome}').join(S.nome)).replace(/\s*\[[^\]]*\]/g,m=>S.mostraSegnaposto?'<mark class="ph">'+m+'</mark>':'').trim();
+  const testo=x=>window.U&&U.ed&&x&&typeof x==='object'&&!Array.isArray(x)?U.ed(x):esc(String(L(x)).split('{nome}').join(S.nome)).replace(/\s*\[[^\]]*\]/g,m=>S.mostraSegnaposto?'<mark class="ph">'+m+'</mark>':'').trim();
   window.U={
     S,esc,L,testo,
     t:k=>parole[lingua][k],

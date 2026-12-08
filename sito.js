@@ -168,4 +168,7 @@ function daRotta(){const h=location.hash.slice(1),m=rottaImg(h);
   apri(l,n,null,p)}
 addEventListener('hashchange',daRotta);mostra();daRotta();
 app.addEventListener('click',e=>{const b=e.target.closest('.persona .apri');if(!b)return;const p=b.closest('.persona'),c=$(b.getAttribute('aria-controls')),ap=!p.classList.contains('aperta');p.classList.toggle('aperta',ap);c.hidden=!ap;b.setAttribute('aria-expanded',ap)});
+U.ridisegna=()=>mostra(true);
+// Modifica sul posto: con ?modifica nell'indirizzo si carica modifica-live.js (testi scrivibili sulla pagina e salvataggio su GitHub).
+if(/[?&]modifica\b/.test(location.search)){const sc=document.createElement('script');sc.src='modifica-live.js?v='+Date.now();document.body.appendChild(sc)}
 })();
