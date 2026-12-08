@@ -366,49 +366,177 @@ window.SITO = {
         "en": "Unlike recent interventions aimed mainly at tourism and retail, the thesis proposes a project for the port of Palermo designed first of all for its citizens, returning spaces to civic use and placing the daily life of the community at the centre. The site lies at the intersection of three distinct urban fabrics. The project is organised into four large residential blocks on a base with workspaces, workshops and space for new young businesses. These are joined by a music hall, a covered market, a primary and middle school, a sports centre and a shade pavilion as a meeting place. The masterplan unfolds in a north-south sequence alternating quiet and active spaces, from housing to public volumes opening towards the sea."
       },
       "cartella": "palermo",
-      "copertina": "viste-1",
+      "copertina": "tavola-1",
+      "colonne": [
+        {
+          "titolo": {
+            "it": "Disegni architettonici",
+            "en": "Architectural drawings"
+          },
+          "immagini": [
+            "tavola-1",
+            "tavola-2",
+            "tavola-4",
+            "tavola-5",
+            "tavola-7",
+            "tavola-6"
+          ]
+        },
+        {
+          "titolo": {
+            "it": "Lavoro analogico",
+            "en": "Analogue work"
+          },
+          "immagini": [
+            "schizzo-3",
+            "schizzo-4",
+            "schizzo-5",
+            "schizzo-7",
+            "schizzo-8",
+            "schizzo-15",
+            "schizzo-12",
+            "schizzo-13",
+            "schizzo-14",
+            "foto-1",
+            "foto-2",
+            "foto-3",
+            "foto-4"
+          ]
+        }
+      ],
       "immagini": [
         [
-          "viste-1",
+          "tavola-1",
+          1130,
           1600,
-          1063,
-          "Vista a volo d'uccello del porto",
-          "Bird's-eye view of the port"
+          "",
+          ""
         ],
         [
-          "modello-4",
+          "tavola-2",
+          1130,
           1600,
-          1600,
-          "Modello degli isolati e del mercato coperto",
-          "Model of the blocks and the covered market"
+          "",
+          ""
         ],
         [
-          "viste-c",
+          "tavola-4",
+          1600,
+          1596,
+          "",
+          ""
+        ],
+        [
+          "tavola-5",
+          1130,
+          1600,
+          "",
+          ""
+        ],
+        [
+          "tavola-7",
+          1172,
+          1600,
+          "",
+          ""
+        ],
+        [
+          "tavola-6",
+          1172,
+          1600,
+          "",
+          ""
+        ],
+        [
+          "schizzo-3",
           1600,
           1131,
-          "Vista dello spazio pubblico verso il mercato",
-          "View of the public space towards the market"
+          "",
+          ""
         ],
         [
-          "planivolumetrico",
-          1590,
+          "schizzo-4",
+          1131,
           1600,
-          "Planivolumetrico",
-          "Site plan"
+          "",
+          ""
         ],
         [
-          "masterplan",
-          1589,
+          "schizzo-5",
           1600,
-          "Masterplan",
-          "Masterplan"
+          1131,
+          "",
+          ""
         ],
         [
-          "esploso",
-          1340,
+          "schizzo-7",
           1600,
-          "Esploso assonometrico",
-          "Exploded axonometric view"
+          1131,
+          "",
+          ""
+        ],
+        [
+          "schizzo-8",
+          1600,
+          1131,
+          "",
+          ""
+        ],
+        [
+          "schizzo-15",
+          1600,
+          1131,
+          "",
+          ""
+        ],
+        [
+          "schizzo-12",
+          1600,
+          1131,
+          "",
+          ""
+        ],
+        [
+          "schizzo-13",
+          1600,
+          1131,
+          "",
+          ""
+        ],
+        [
+          "schizzo-14",
+          1600,
+          1131,
+          "",
+          ""
+        ],
+        [
+          "foto-1",
+          1600,
+          1600,
+          "",
+          ""
+        ],
+        [
+          "foto-2",
+          1600,
+          1600,
+          "",
+          ""
+        ],
+        [
+          "foto-3",
+          1600,
+          1600,
+          "",
+          ""
+        ],
+        [
+          "foto-4",
+          1600,
+          1600,
+          "",
+          ""
         ]
       ],
       "copertinaRitaglio": [
@@ -420,12 +548,25 @@ window.SITO = {
       ],
       "mappa": "https://earth.google.com/web/search/Porto%20di%20Palermo",
       "alta": [
-        "viste-1",
-        "modello-4",
-        "viste-c",
-        "planivolumetrico",
-        "masterplan",
-        "esploso"
+        "tavola-1",
+        "tavola-2",
+        "tavola-4",
+        "tavola-5",
+        "tavola-7",
+        "tavola-6",
+        "schizzo-3",
+        "schizzo-4",
+        "schizzo-5",
+        "schizzo-7",
+        "schizzo-8",
+        "schizzo-15",
+        "schizzo-12",
+        "schizzo-13",
+        "schizzo-14",
+        "foto-1",
+        "foto-2",
+        "foto-3",
+        "foto-4"
       ]
     },
     {

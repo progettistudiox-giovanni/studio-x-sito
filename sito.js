@@ -6,6 +6,9 @@
 const {S,t,testo,esc}=U,app=document.getElementById('app');
 const $=id=>document.getElementById(id);
 const ePhoto=i=>/^(foto|modello|viste|copertina)/.test(i[0]);
+// Colonne della scheda: con il campo "colonne" il progetto sceglie quali immagini vanno al centro e quali a destra, e i titoli; senza, foto al centro e disegni a destra.
+const gruppi=p=>p.colonne?p.colonne.map(c=>c.immagini.map(n=>p.immagini.find(i=>i[0]===n)).filter(Boolean)):[p.immagini.filter(ePhoto),p.immagini.filter(i=>!ePhoto(i))];
+const titoliCol=p=>p.colonne?p.colonne.map(c=>testo(c.titolo)):[w('immagini'),w('disegni')];
 const it=()=>U.lingua()==='it';
 const hasHover=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
 const quiet=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -28,7 +31,7 @@ const CUR={prev:segno('prev',20)+', w-resize',next:segno('next',20)+', e-resize'
 /* ── Pagine ── */
 const testa=r=>'<header class="lato"><a href="#">'+esc(S.nome)+'</a><nav aria-label="Menu"><a href="#studio"'+(r==='studio'?' aria-current="page"':'')+'>'+t('studio')+'</a></nav><button class="lingua" id="lng" aria-label="Cambia lingua">'+(it()?'<b>IT</b> / EN':'IT / <b>EN</b>')+'</button></header>';
 const piede=()=>'<footer class="lato"><span>© '+S.anno+' '+esc(S.nome)+'. '+t('diritti')+'</span></footer>';
-const disegnoHover=p=>p.immagini.find(i=>!ePhoto(i));
+const disegnoHover=p=>gruppi(p)[1][0];
 const griglia=()=>'<div class="griglia lato">'+U.reali().map((p,n)=>{const d=disegnoHover(p);return '<a class="voce" data-g="'+n+'" href="#p-'+p.id+'"><div class="media'+(p.coperturaIntera?' intera':'')+'">'+U.img(p,U.cop(p),'(max-width:700px) 100vw, 33vw')+(d?U.img(p,d,'(max-width:700px) 100vw, 33vw','alt').replace(/alt="[^"]*"/,'alt=""'):'')+'</div><div class="cap"><span>'+testo(p.titolo)+'</span><span class="a">'+p.anno+'</span><span class="g">'+testo(p.luogo)+'</span><span class="g">'+esc(U.socio(p.socio).nome)+'</span></div></a>'}).join('')+'</div>';
 const indice=()=>'<div class="indice lato"><div class="riga testa" aria-hidden="true"><span>'+t('titolo')+'</span><span class="nasc">'+t('socio')+'</span><span class="nasc">'+t('tipologia')+'</span><span class="nasc">'+t('luogo')+'</span><span class="a">'+t('anno')+'</span></div>'+U.reali().map(p=>'<a class="riga" data-idx="'+p.id+'" href="#p-'+p.id+'"><span>'+testo(p.titolo)+'</span><span class="nasc g">'+esc(U.socio(p.socio).nome)+'</span><span class="nasc g">'+testo(p.tipologia)+'</span><span class="nasc g">'+testo(p.luogo)+'</span><span class="a g">'+p.anno+'</span></a>').join('')+'</div>';
 const cronologia=()=>{const l=U.reali(),yy=l.map(p=>p.anno),a=Math.max(...yy),b=Math.min(...yy);let o='<div class="crono lato">';for(let y=a;y>=b;y--){const q=l.filter(p=>p.anno===y);o+='<div class="cm-y'+(q.length?'':' vuoto')+'"><span>'+y+'</span><span class="g">'+(q.length||'')+'</span></div>';if(q.length)o+='<div class="cm-t">'+q.map(p=>'<a class="cm-i" title="'+esc(U.L(p.titolo))+', '+esc(U.socio(p.socio).nome)+'" href="#p-'+p.id+'">'+U.img(p,U.cop(p),'96px')+'</a>').join('')+'</div>'}return o+'</div>'};
@@ -36,11 +39,11 @@ const barra=()=>'<div class="barra lato"><span>'+t('progetti')+' <span class="g"
 const elenco=()=>vista==='indice'?indice():vista==='cronologia'?cronologia():griglia();
 const home=()=>'<div class="presenta lato"><p>'+testo(S.presentazione)+'</p><p class="g">'+testo(S.avvisoProgetti)+'</p></div>'+barra()+'<div id="elenco">'+elenco()+'</div>';
 const scheda=id=>{const p=proj(id);if(!p)return home();document.title=U.L(p.titolo)+' · '+S.nome;const r=U.reali(),n=r.indexOf(p),pr=r[(n-1+r.length)%r.length],su=r[(n+1)%r.length];
-  const F=p.immagini.filter(ePhoto),D=p.immagini.filter(i=>!ePhoto(i));
-  const fig=i=>'<figure class="it" tabindex="0" role="button" aria-label="'+esc(it()?i[3]:i[4])+'" data-i="'+p.immagini.indexOf(i)+'">'+U.img(p,i,'(max-width:900px) 100vw, '+(ePhoto(i)?'43vw':'29vw'))+'</figure>';
+  const [F,D]=gruppi(p),[tF,tD]=titoliCol(p);
+  const fig=i=>'<figure class="it" tabindex="0" role="button" aria-label="'+esc(it()?i[3]:i[4])+'" data-i="'+p.immagini.indexOf(i)+'">'+U.img(p,i,'(max-width:900px) 100vw, '+(F.includes(i)?'43vw':'29vw'))+'</figure>';
   const col=(k,l)=>'<div class="col'+(l===F?' foto'+(l.length<2?' unica':''):'')+'"><div class="tit"><span>'+k+' <span class="g">'+l.length+'</span></span></div>'+l.map(fig).join('')+'</div>';
   const riga=d=>{let v=testo(d[1]);if(d[0]==='luogo'&&p.mappa)v='<a class="mappa" href="'+esc(p.mappa)+'" target="_blank" rel="noopener" title="'+w('mappa')+'">'+v+'</a>';return '<div class="fila"><dt>'+t(d[0])+'</dt><dd>'+v+'</dd></div>'};
-  return '<article class="scheda" data-p="'+p.id+'"><div class="col info"><div class="tit"><a href="#">← '+t('tuttiProgetti')+'</a>'+'</div><h1>'+testo(p.titolo)+'</h1>'+(c=>'<figure class="it solo-m" tabindex="0" role="button" aria-label="'+esc(it()?c[3]:c[4])+'" data-i="'+p.immagini.indexOf(c)+'">'+U.img(p,c,'100vw')+'</figure>')(p.immagini.find(i=>i[0]===p.copertina))+'<dl class="dati">'+U.dati(p).slice(1).map(riga).join('')+'</dl><p class="desc">'+testo(p.descrizione)+'</p><div class="segue"><a class="pv" href="#p-'+pr.id+'">← '+testo(pr.titolo)+'<span class="g">'+esc(U.socio(pr.socio).nome)+'</span></a><a class="nx" href="#p-'+su.id+'">'+testo(su.titolo)+' →<span class="g">'+esc(U.socio(su.socio).nome)+'</span></a></div></div>'+col(w('immagini'),F)+col(w('disegni'),D)+'</article>'};
+  return '<article class="scheda" data-p="'+p.id+'"><div class="col info"><div class="tit"><a href="#">← '+t('tuttiProgetti')+'</a>'+'</div><h1>'+testo(p.titolo)+'</h1>'+(c=>'<figure class="it solo-m" tabindex="0" role="button" aria-label="'+esc(it()?c[3]:c[4])+'" data-i="'+p.immagini.indexOf(c)+'">'+U.img(p,c,'100vw')+'</figure>')(p.immagini.find(i=>i[0]===p.copertina))+'<dl class="dati">'+U.dati(p).slice(1).map(riga).join('')+'</dl><p class="desc">'+testo(p.descrizione)+'</p><div class="segue"><a class="pv" href="#p-'+pr.id+'">← '+testo(pr.titolo)+'<span class="g">'+esc(U.socio(pr.socio).nome)+'</span></a><a class="nx" href="#p-'+su.id+'">'+testo(su.titolo)+' →<span class="g">'+esc(U.socio(su.socio).nome)+'</span></a></div></div>'+col(tF,F)+col(tD,D)+'</article>'};
 const cv=s=>{const z=(s.cv||[]).map(x=>{const v=x.voci.filter(v=>testo(v.testo)).map(v=>'<div class="fila"><dt>'+testo(v.anni)+'</dt><dd>'+testo(v.testo)+(v.dove&&testo(v.dove)?'<span class="g">'+testo(v.dove)+'</span>':'')+'</dd></div>').join('');return v?'<div class="sez"><h3>'+testo(x.titolo)+'</h3><dl class="dati">'+v+'</dl></div>':''}).join('');return '<div class="cv">'+z+'</div>'};
 const studio=()=>'<div class="presenta lato"><p>'+testo(S.presentazione)+'</p>'+(testo(S.approccio)?'<p>'+testo(S.approccio)+'</p>':'')+'</div><div class="soci lato">'+S.soci.map(s=>'<section class="socio"><h2>'+esc(s.nome)+'</h2><p>'+testo(s.bio)+'</p>'+cv(s)+'</section>').join('')+'</div>';
 
@@ -66,7 +69,7 @@ document.body.appendChild(lb);lb.style.cursor=CUR.close;
 const lbI=$('lb-img');let lista=[],pos=0,aperta=false,fuoco=null,ultimoMouse=null,sotto=null;
 let progetto=null,inCronologia=false,cambiato=false;   // progetto: immagini con link proprio; null per le copertine della griglia
 const paginaPropria=()=>{try{return window.self===window.top}catch(e){return false}};
-const listaProgetto=p=>[...p.immagini.filter(ePhoto),...p.immagini.filter(i=>!ePhoto(i))].map(i=>({p,i}));
+const listaProgetto=p=>[...gruppi(p)[0],...gruppi(p)[1]].map(i=>({p,i}));
 const hashImg=()=>'#p-'+progetto.id+'-img-'+(pos+1);
 const Z={z:1,x:0,y:0};
 const srcDi=e=>'img/'+e.p.cartella+'/'+e.i[0]+'.webp';

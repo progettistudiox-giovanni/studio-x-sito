@@ -227,9 +227,11 @@ function progetto(m,p){
     bi(p,'contesto','Contesto'),bi(p,'docenti','Docenti'),bi(p,'descrizione','Descrizione'));
   if('mappa' in p)m.append(riga(p,'mappa','Link alla posizione (Google Earth)'));
   m.append(spunta(p,'coperturaIntera','Copertina intera su fondo nero (senza ritaglio)'));
-  const foto=p.immagini.filter(ePhoto),dis=p.immagini.filter(i=>!ePhoto(i));
+  const byName=n=>p.immagini.find(i=>i[0]===n);
+  const foto=p.colonne?p.colonne[0].immagini.map(byName).filter(Boolean):p.immagini.filter(ePhoto);
+  const dis=p.colonne?p.colonne[1].immagini.map(byName).filter(Boolean):p.immagini.filter(i=>!ePhoto(i));
   const box1=el('div',{className:'foto'}),box2=el('div',{className:'foto'});
-  const salvaOrdine=()=>{p.immagini=[...foto,...dis];aggiorna()};
+  const salvaOrdine=()=>{p.immagini=[...foto,...dis];if(p.colonne){p.colonne[0].immagini=foto.map(i=>i[0]);p.colonne[1].immagini=dis.map(i=>i[0])}aggiorna()};
   const ridisegna=()=>{lista(box1,foto);lista(box2,dis)};
   function lista(box,arr){
     box.replaceChildren();
@@ -255,9 +257,11 @@ function progetto(m,p){
       box.append(c);
     });
   }
-  m.append(el('h3',{},'Immagini (foto e modelli)'),
+  const tit=k=>p.colonne?(p.colonne[k].titolo.it||'Colonna '+(k+1)):['Immagini (foto e modelli)','Disegni'][k];
+  if(p.colonne)p.colonne.forEach((c,k)=>m.append(bi(c,'titolo','Titolo della colonna '+(k?'destra':'centrale'))));
+  m.append(el('h3',{},tit(0)),
     el('p',{className:'nota'},'Trascina le schede o usa le frecce. Questo è l\'ordine della colonna "Immagini" nella pagina del progetto e del visore.'+(p.copertinaRitaglio?' Attenzione: nella griglia questo progetto usa un ritaglio a parte ('+p.copertinaRitaglio[0]+'), quindi la copertina scelta qui si vede solo sul telefono, in cima alla scheda.':'')),box1,
-    el('h3',{},'Disegni'),el('p',{className:'nota'},'Ordine della colonna "Disegni". Il primo disegno è quello che compare passando sopra la copertina nella griglia.'),box2);
+    el('h3',{},tit(1)),el('p',{className:'nota'},'Ordine della colonna di destra. Il primo disegno è quello che compare passando sopra la copertina nella griglia.'),box2);
   ridisegna();
 }
 
