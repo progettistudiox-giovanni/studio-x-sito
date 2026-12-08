@@ -18,7 +18,7 @@ window.SITO = {
   "anno": 2026,
   "mostraSegnaposto": false,
   "presentazione": {
-    "it": "{nome} è uno studio di architettura con sede a Roma che lavora sulla città e indaga le tematiche del contemporaneo con una postura analogica. ",
+    "it": "{nome} è uno studio di architettura con sede a Roma che lavora sulla città e indaga le trasformazioni del contemporaneo con una postura analogica. ",
     "en": "{nome} is an architecture practice based in Rome, founded by Alessandro Ghersi, Pietro Parroccini and Giovanni Telve."
   },
   "avvisoProgetti": {
