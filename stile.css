@@ -1,5 +1,5 @@
 /* Stile semplice, ripreso da giovannitelve.it: fondo bianco, un solo carattere, un solo corpo. */
-:root{--bg:#fff;--fg:#111;--grigio:#767676;--linea:#e4e4e4;--vuoto:#f3f3f3;--ph-bg:#FFE45C;--ph-fg:#111;color-scheme:light;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root{--bg:#fff;--fg:#111;--grigio:#767676;--linea:#e4e4e4;--vuoto:#f3f3f3;--ph-bg:#FFE45C;--ph-fg:#111;color-scheme:light;--font:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{background:var(--bg);color:var(--fg)}
 body{font:400 14px/1.4 var(--font);-webkit-font-smoothing:antialiased}
