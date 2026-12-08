@@ -15,7 +15,7 @@ const st=document.createElement('style');st.textContent=`
 .ed{outline:1px dashed #c9c9c9;outline-offset:2px;border-radius:2px;cursor:text;white-space:pre-wrap}
 .ed:hover{outline-color:#888}.ed:focus{outline:1px solid #111;background:#fffbe6}
 .ed:empty::before{content:'(vuoto)';color:#aaa}
-.persona .bio{display:block!important;-webkit-line-clamp:unset!important;line-clamp:none!important;background:linear-gradient(to bottom,transparent 4lh,#fff1a8 4lh)}
+.persona .bio{display:block!important;-webkit-line-clamp:unset!important;line-clamp:none!important;background:linear-gradient(to bottom,transparent 5lh,#fff1a8 5lh)}
 .ed-bar .leg{background:#fff1a8;color:#111;border-radius:3px;padding:0 4px}
 .ed-did{display:grid;gap:2px;margin-top:6px;font-size:13px;color:var(--grigio)}
 .ed-did .ed{display:block}
@@ -71,7 +71,7 @@ new MutationObserver(()=>didascalie()).observe(document.getElementById('app'),{c
 
 /* ── barra ── */
 const bar=document.createElement('div');bar.className='ed-bar';
-bar.innerHTML='<b>Modifica</b><span class="leg" title="Nella home la biografia si legge fino a 4 righe; la parte in giallo si vede solo aprendo la freccia">giallo = oltre 4 righe</span><span id="ed-stato">Nessuna modifica</span><button type="button" id="ed-ph">Segnaposto: '+(S.mostraSegnaposto?'visibili':'nascosti')+'</button><button type="button" id="ed-ann">Annulla</button><button type="button" class="pri" id="ed-salva" disabled>Salva e pubblica</button><a id="ed-esci" href="#">Esci</a>';
+bar.innerHTML='<b>Modifica</b><span class="leg" title="Nella home la biografia si legge fino a 5 righe; la parte in giallo si vede solo aprendo la freccia">giallo = oltre 5 righe</span><span id="ed-stato">Nessuna modifica</span><button type="button" id="ed-ph">Segnaposto: '+(S.mostraSegnaposto?'visibili':'nascosti')+'</button><button type="button" id="ed-ann">Annulla</button><button type="button" class="pri" id="ed-salva" disabled>Salva e pubblica</button><a id="ed-esci" href="#">Esci</a>';
 document.body.appendChild(bar);
 const $=id=>document.getElementById(id);
 $('ed-esci').href=location.pathname+location.hash;

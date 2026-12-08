@@ -20,11 +20,11 @@ Questo file è per chi modifica il codice (Claude compreso): leggerlo prima di t
   mantenere lo stesso formato (intestazione di commento + `window.SITO = {…};`) se si modifica il file a mano.
   Nell'array `immagini` le foto (nomi che iniziano con foto, modello, viste, copertina) e i disegni sono due colonne separate: conta l'ordine dentro ciascun gruppo.
 - Modifica sul posto: aprire il sito con `?modifica` (es. `/?modifica#p-veio`). Carica `modifica-live.js`: i testi bilingui diventano scrivibili sulla pagina
-  (aggancio `U.ed` in `comune.js`), le didascalie compaiono sotto le immagini, la biografia è intera con in giallo la parte oltre le 4 righe.
+  (aggancio `U.ed` in `comune.js`), le didascalie compaiono sotto le immagini, la biografia è intera con in giallo la parte oltre le 5 righe.
   Salva su GitHub come `modifica.html` (stessa chiave). Campi non bilingui (nomi, anni, docenti) solo da `modifica.html`.
 - Campo `colonne` di un progetto (Palermo, Veio): due colonne con `titolo` it/en e l'elenco `immagini` in ordine (centro, poi destra).
   Senza il campo, foto al centro e disegni a destra. Didascalie vuote dove l'autore non ne ha date.
-- Home: presentazione, poi le tre persone (una colonna ciascuna, sopra i propri progetti; biografia tagliata a 4 righe; la freccia apre biografia intera e CV di tutti e tre insieme, con Formazione ed Esperienze alla stessa altezza), poi i progetti. Non c'è più una pagina Studio separata: `#studio` porta alla home.
+- Home: presentazione, poi le tre persone (una colonna ciascuna, sopra i propri progetti; biografia tagliata a 5 righe; la freccia apre biografia intera e CV di tutti e tre insieme, con Formazione ed Esperienze alla stessa altezza), poi i progetti. Non c'è più una pagina Studio separata: `#studio` porta alla home.
 - Immagini aperte: le frecce e i clic scorrono solo le immagini del progetto aperto e dall'ultima si torna alla prima.
 - `comune.js` e `sito.js`: il motore. `stile.css`: la grafica. `img/<cartella>/`: immagini in webp, con la versione `-480` e,
   dove serve, `-alta` (elencata nel campo `alta` del progetto).

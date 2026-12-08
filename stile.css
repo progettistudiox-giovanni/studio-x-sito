@@ -121,7 +121,7 @@ body.hdr-hide header{transform:translateY(-100%)}
 .persone{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;padding-block:8px 20px;align-items:start}
 .persona{min-width:0;display:grid;align-content:start;gap:8px}
 .persona h2{font-weight:500}
-.persona .bio{max-width:60ch;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.persona .bio{max-width:60ch;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
 .persona.aperta .bio{display:block;-webkit-line-clamp:unset;line-clamp:none}
 .persona .apri{justify-self:start;color:var(--grigio);font-size:18px;line-height:1;padding:2px 6px 2px 0;transition:transform .2s}
 .persona .apri:hover{color:var(--fg)}
