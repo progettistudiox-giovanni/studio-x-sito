@@ -6,7 +6,7 @@
    in giallo finché non viene sostituito con il testo vero. Con "mostraSegnaposto": false
    i segnaposto restano nascosti; con true tornano visibili.
    Le persone sono in ordine alfabetico per cognome. "cv": sezioni brevi (Formazione, Esperienze),
-   ogni voce con "anni", "testo" (ruolo) e "dove" (ente e città, su una riga sotto); una voce che è solo segnaposto resta nascosta.
+   ogni voce con "anni", "dove" (ente e città, in nero) e "testo" (ruolo, in grigio su una riga sotto); una voce che è solo segnaposto resta nascosta.
    Progetti, ordine: Ghersi, Parroccini, Telve, ripetuto. Sulla griglia ogni
    colonna è una persona: prima riga le tre tesi, terza riga i tre progetti su via Clementina.
    alta: ["nome", ...] elenca le immagini con il file nome-alta.webp, caricato quando si ingrandisce.
