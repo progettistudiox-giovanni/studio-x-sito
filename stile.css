@@ -138,3 +138,11 @@ body.hdr-hide header{transform:translateY(-100%)}
   .persone.aperte .sez{padding-top:10px;border-top:1px solid var(--linea)}
   .persone.aperte .apri{align-self:start}
 }
+/* Titoli più grandi (08/12/2026): nome dello studio, nomi delle persone e titoli dei progetti in 20px grassetto, per staccarli dal testo a 14px. */
+:root{--titolo:700 20px/1.2 var(--font)}
+header>a:first-child,.persona h2,.cap>span:first-child,.scheda h1{font:var(--titolo);letter-spacing:-.01em}
+header{align-items:center}
+.cap{padding-top:8px}.cap>span:first-child{padding-bottom:2px}
+.persona h2{padding-bottom:2px}
+@media(min-width:901px){.col{height:calc(100vh - var(--testa,42px))}.scheda{height:calc(100vh - var(--testa,42px))}}
+:root{--testa:47px}
