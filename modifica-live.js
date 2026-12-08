@@ -71,7 +71,7 @@ new MutationObserver(()=>didascalie()).observe(document.getElementById('app'),{c
 
 /* ── barra ── */
 const bar=document.createElement('div');bar.className='ed-bar';
-bar.innerHTML='<b>Modifica</b><span class="leg" title="Nella home la biografia si legge fino a 5 righe; la parte in giallo si vede solo aprendo la freccia">giallo = oltre 5 righe</span><span id="ed-stato">Nessuna modifica</span><button type="button" id="ed-ph">Segnaposto: '+(S.mostraSegnaposto?'visibili':'nascosti')+'</button><button type="button" id="ed-ann">Annulla</button><button type="button" class="pri" id="ed-salva" disabled>Salva e pubblica</button><a id="ed-esci" href="#">Esci</a>';
+bar.innerHTML='<b>Modifica</b><span class="leg" title="La biografia si legge sempre intera; tenerla entro 5 righe: la parte in giallo va oltre">giallo = oltre 5 righe</span><span id="ed-stato">Nessuna modifica</span><button type="button" id="ed-ph">Segnaposto: '+(S.mostraSegnaposto?'visibili':'nascosti')+'</button><button type="button" id="ed-ann">Annulla</button><button type="button" class="pri" id="ed-salva" disabled>Salva e pubblica</button><a id="ed-esci" href="#">Esci</a>';
 document.body.appendChild(bar);
 const $=id=>document.getElementById(id);
 $('ed-esci').href=location.pathname+location.hash;

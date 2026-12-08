@@ -38,7 +38,7 @@ const cronologia=()=>{const l=U.reali(),yy=l.map(p=>p.anno),a=Math.max(...yy),b=
 const barra=()=>'<div class="barra lato"><span>'+t('progetti')+' <span class="g">'+U.reali().length+'</span></span><div class="viste" role="group" aria-label="'+w('vista')+'">'+['immagini','indice'].map(k=>'<button data-v="'+k+'" aria-pressed="'+(vista===k)+'">'+w(k)+'</button>').join('')+'</div></div>';
 const elenco=()=>vista==='indice'?indice():vista==='cronologia'?cronologia():griglia();
 // Home: presentazione, poi le tre persone (una per colonna, sopra i propri progetti), poi i progetti. Ex pagina Studio.
-const persone=()=>'<div class="persone lato">'+S.soci.map((s,k)=>'<section class="persona" id="persona-'+s.id+'"><h2>'+esc(s.nome)+'</h2><p class="bio">'+testo(s.bio)+'</p><div class="piu" id="cv-'+s.id+'" hidden>'+cv(s)+'</div><button class="apri" type="button" aria-expanded="false" aria-controls="cv-'+s.id+'" aria-label="'+(it()?'Biografia e CV di ':'Biography and CV of ')+esc(s.nome)+'">↓</button></section>').join('')+'</div>';
+const persone=()=>'<div class="persone lato">'+S.soci.map((s,k)=>'<section class="persona" id="persona-'+s.id+'"><h2>'+esc(s.nome)+'</h2><div class="bio-riga"><p class="bio">'+testo(s.bio)+'</p><button class="apri" type="button" aria-expanded="false" aria-controls="cv-'+s.id+'" aria-label="'+(it()?'Formazione ed esperienze di ':'Education and experience of ')+esc(s.nome)+'">↓</button></div><div class="piu" id="cv-'+s.id+'" hidden>'+cv(s)+'</div></section>').join('')+'</div>';
 const home=()=>'<div class="presenta lato"><p>'+testo(S.presentazione)+'</p>'+(testo(S.approccio)?'<p>'+testo(S.approccio)+'</p>':'')+'</div>'+persone()+(testo(S.avvisoProgetti)?'<div class="presenta lato avviso"><p class="g">'+testo(S.avvisoProgetti)+'</p></div>':'')+barra()+'<div id="elenco">'+elenco()+'</div>';
 const scheda=id=>{const p=proj(id);if(!p)return home();document.title=U.L(p.titolo)+' · '+S.nome;const r=U.reali(),n=r.indexOf(p),pr=r[(n-1+r.length)%r.length],su=r[(n+1)%r.length];
   const [F,D]=gruppi(p),[tF,tD]=titoliCol(p);
@@ -162,7 +162,7 @@ function daRotta(){const h=location.hash.slice(1),m=rottaImg(h);
   if(aperta)chiudiVista();
   apri(l,n,null,p)}
 addEventListener('hashchange',daRotta);mostra();daRotta();
-// La freccia apre insieme biografia e CV di tutti e tre, allineati riga per riga (su telefono, una colonna sola, apre solo quella persona).
+// La freccia, a destra della biografia, apre insieme Formazione ed Esperienze di tutti e tre, allineati riga per riga (su telefono, una colonna sola, apre solo quella persona).
 app.addEventListener('click',e=>{const b=e.target.closest('.persona .apri');if(!b)return;const ap=!b.closest('.persona').classList.contains('aperta'),tutte=!matchMedia('(max-width:700px)').matches;
   app.querySelectorAll('.persona').forEach(p=>{if(!tutte&&p!==b.closest('.persona'))return;const x=p.querySelector('.apri');p.classList.toggle('aperta',ap);$(x.getAttribute('aria-controls')).hidden=!ap;x.setAttribute('aria-expanded',ap)});
   const pp=app.querySelector('.persone');pp&&pp.classList.toggle('aperte',!!app.querySelector('.persona.aperta'))});

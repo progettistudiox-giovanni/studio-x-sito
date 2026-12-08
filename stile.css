@@ -117,25 +117,26 @@ body.hdr-hide header{transform:translateY(-100%)}
 #lb-info{align-items:baseline}
 #lb-cap{min-width:0}
 
-/* Persone nella home: una colonna per persona, allineata alla griglia dei progetti. La freccia apre biografia intera e CV. */
+/* Persone nella home: una colonna per persona, allineata alla griglia dei progetti. Biografia sempre intera; la freccia a destra apre e chiude Formazione ed Esperienze. */
 .persone{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;padding-block:8px 20px;align-items:start}
 .persona{min-width:0;display:grid;align-content:start;gap:8px}
 .persona h2{font-weight:500}
-.persona .bio{max-width:60ch;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
-.persona.aperta .bio{display:block;-webkit-line-clamp:unset;line-clamp:none}
-.persona .apri{justify-self:start;color:var(--grigio);font-size:18px;line-height:1;padding:2px 6px 2px 0;transition:transform .2s}
+.persona .bio-riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.persona .bio-riga .apri{align-self:end}
+.persona .bio{max-width:60ch}
+.persona .apri{color:var(--grigio);font-size:18px;line-height:1;padding:2px 0 2px 6px;transition:transform .2s}
 .persona .apri:hover{color:var(--fg)}
 .persona.aperta .apri{transform:rotate(180deg)}
 .presenta.avviso{padding-top:0}
 @media(max-width:700px){.persone{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(prefers-reduced-motion:reduce){.persona .apri{transition:none}}
-/* Biografie aperte: righe comuni ai tre (nome, biografia, Formazione, Esperienze, freccia), così le sezioni stanno alla stessa altezza e resta bianco sotto i testi più corti. */
+/* Righe comuni ai tre (nome, biografia e, da aperte, Formazione ed Esperienze): le frecce stanno alla stessa altezza e le sezioni si allineano. */
 @media(min-width:701px){
-  .persone.aperte .persona{align-self:stretch;grid-row:span 5;grid-template-rows:subgrid;row-gap:8px}
+  .persona{align-self:stretch;grid-row:span 2;grid-template-rows:subgrid;row-gap:8px}
+  .persone.aperte .persona{grid-row:span 4}
   .persone.aperte .piu{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:16px}
   .persone.aperte .piu .cv{display:contents}
   .persone.aperte .sez{padding-top:10px;border-top:1px solid var(--linea)}
-  .persone.aperte .apri{align-self:start}
 }
 /* Titoli più grandi (08/12/2026): nome dello studio, nomi delle persone e titoli dei progetti e la voce Progetti in 16px, peso normale, per staccarli dal testo a 14px. */
 :root{--titolo:400 16px/1.2 var(--font)}
