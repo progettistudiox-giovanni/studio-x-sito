@@ -124,12 +124,12 @@ body.hdr-hide header{transform:translateY(-100%)}
 .persona .bio-riga{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
 .persona .bio-riga .apri{align-self:end}
 .persona .bio{max-width:60ch}
-.persona .apri{color:var(--grigio);font-size:18px;line-height:1;padding:2px 0 2px 6px;transition:transform .2s}
+.persona .apri{color:var(--grigio);font-size:18px;line-height:1;padding:2px 0 2px 6px}
+.persona .bio{cursor:var(--cur-hand,pointer)}
+.persona:has(.bio:hover) .apri{color:var(--fg)}
 .persona .apri:hover{color:var(--fg)}
-.persona.aperta .apri{transform:rotate(180deg)}
 .presenta.avviso{padding-top:0}
 @media(max-width:700px){.persone{grid-template-columns:minmax(0,1fr);gap:28px}}
-@media(prefers-reduced-motion:reduce){.persona .apri{transition:none}}
 /* Righe comuni ai tre (nome, biografia e, da aperte, Formazione ed Esperienze): le frecce stanno alla stessa altezza e le sezioni si allineano. */
 @media(min-width:701px){
   .persona{align-self:stretch;grid-row:span 2;grid-template-rows:subgrid;row-gap:8px}

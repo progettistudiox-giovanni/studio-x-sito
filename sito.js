@@ -162,9 +162,9 @@ function daRotta(){const h=location.hash.slice(1),m=rottaImg(h);
   if(aperta)chiudiVista();
   apri(l,n,null,p)}
 addEventListener('hashchange',daRotta);mostra();daRotta();
-// La freccia, a destra della biografia, apre insieme Formazione ed Esperienze di tutti e tre, allineati riga per riga (su telefono, una colonna sola, apre solo quella persona).
-app.addEventListener('click',e=>{const b=e.target.closest('.persona .apri');if(!b)return;const ap=!b.closest('.persona').classList.contains('aperta'),tutte=!matchMedia('(max-width:700px)').matches;
-  app.querySelectorAll('.persona').forEach(p=>{if(!tutte&&p!==b.closest('.persona'))return;const x=p.querySelector('.apri');p.classList.toggle('aperta',ap);$(x.getAttribute('aria-controls')).hidden=!ap;x.setAttribute('aria-expanded',ap)});
+// La freccia a destra della biografia (o un clic sulla biografia) apre insieme Formazione ed Esperienze di tutti e tre, allineati riga per riga (su telefono, una colonna sola, apre solo quella persona).
+app.addEventListener('click',e=>{const t=e.target.closest('.persona .apri,.persona .bio');if(!t||(t.matches('.bio')&&(e.target.isContentEditable||getSelection().toString())))return;const b=t.closest('.persona').querySelector('.apri');const ap=!b.closest('.persona').classList.contains('aperta'),tutte=!matchMedia('(max-width:700px)').matches;
+  app.querySelectorAll('.persona').forEach(p=>{if(!tutte&&p!==b.closest('.persona'))return;const x=p.querySelector('.apri');p.classList.toggle('aperta',ap);$(x.getAttribute('aria-controls')).hidden=!ap;x.setAttribute('aria-expanded',ap);x.textContent=ap?'↑':'↓'});
   const pp=app.querySelector('.persone');pp&&pp.classList.toggle('aperte',!!app.querySelector('.persona.aperta'))});
 U.ridisegna=()=>mostra(true);
 // Modifica sul posto: con ?modifica nell'indirizzo si carica modifica-live.js (testi scrivibili sulla pagina e salvataggio su GitHub).
