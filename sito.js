@@ -37,7 +37,9 @@ const indice=()=>'<div class="indice lato"><div class="riga testa" aria-hidden="
 const cronologia=()=>{const l=U.reali(),yy=l.map(p=>p.anno),a=Math.max(...yy),b=Math.min(...yy);let o='<div class="crono lato">';for(let y=a;y>=b;y--){const q=l.filter(p=>p.anno===y);o+='<div class="cm-y'+(q.length?'':' vuoto')+'"><span>'+y+'</span><span class="g">'+(q.length||'')+'</span></div>';if(q.length)o+='<div class="cm-t">'+q.map(p=>'<a class="cm-i" title="'+esc(U.L(p.titolo))+', '+esc(U.socio(p.socio).nome)+'" href="#p-'+p.id+'">'+U.img(p,U.cop(p),'96px')+'</a>').join('')+'</div>'}return o+'</div>'};
 const barra=()=>'<div class="barra lato"><span>'+t('progetti')+' <span class="g">'+U.reali().length+'</span></span><div class="viste" role="group" aria-label="'+w('vista')+'">'+['immagini','indice'].map(k=>'<button data-v="'+k+'" aria-pressed="'+(vista===k)+'">'+w(k)+'</button>').join('')+'</div></div>';
 const elenco=()=>vista==='indice'?indice():vista==='cronologia'?cronologia():griglia();
-const home=()=>'<div class="presenta lato"><p>'+testo(S.presentazione)+'</p><p class="g">'+testo(S.avvisoProgetti)+'</p></div>'+barra()+'<div id="elenco">'+elenco()+'</div>';
+// Home: presentazione, poi le tre persone (una per colonna, sopra i propri progetti), poi i progetti. Ex pagina Studio.
+const persone=()=>'<div class="persone lato">'+S.soci.map((s,k)=>'<section class="persona" id="persona-'+s.id+'"><h2>'+esc(s.nome)+'</h2><p class="bio">'+testo(s.bio)+'</p><div class="piu" id="cv-'+s.id+'" hidden>'+cv(s)+'</div><button class="apri" type="button" aria-expanded="false" aria-controls="cv-'+s.id+'" aria-label="'+(it()?'Biografia e CV di ':'Biography and CV of ')+esc(s.nome)+'">↓</button></section>').join('')+'</div>';
+const home=()=>'<div class="presenta lato"><p>'+testo(S.presentazione)+'</p>'+(testo(S.approccio)?'<p>'+testo(S.approccio)+'</p>':'')+'</div>'+persone()+'<div class="presenta lato avviso"><p class="g">'+testo(S.avvisoProgetti)+'</p></div>'+barra()+'<div id="elenco">'+elenco()+'</div>';
 const scheda=id=>{const p=proj(id);if(!p)return home();document.title=U.L(p.titolo)+' · '+S.nome;const r=U.reali(),n=r.indexOf(p),pr=r[(n-1+r.length)%r.length],su=r[(n+1)%r.length];
   const [F,D]=gruppi(p),[tF,tD]=titoliCol(p);
   const fig=i=>'<figure class="it" tabindex="0" role="button" aria-label="'+esc(it()?i[3]:i[4])+'" data-i="'+p.immagini.indexOf(i)+'">'+U.img(p,i,'(max-width:900px) 100vw, '+(F.includes(i)?'43vw':'29vw'))+'</figure>';
@@ -45,7 +47,6 @@ const scheda=id=>{const p=proj(id);if(!p)return home();document.title=U.L(p.tito
   const riga=d=>{let v=testo(d[1]);if(d[0]==='luogo'&&p.mappa)v='<a class="mappa" href="'+esc(p.mappa)+'" target="_blank" rel="noopener" title="'+w('mappa')+'">'+v+'</a>';return '<div class="fila"><dt>'+t(d[0])+'</dt><dd>'+v+'</dd></div>'};
   return '<article class="scheda" data-p="'+p.id+'"><div class="col info"><div class="tit"><a href="#">← '+t('tuttiProgetti')+'</a>'+'</div><h1>'+testo(p.titolo)+'</h1>'+(c=>'<figure class="it solo-m" tabindex="0" role="button" aria-label="'+esc(it()?c[3]:c[4])+'" data-i="'+p.immagini.indexOf(c)+'">'+U.img(p,c,'100vw')+'</figure>')(p.immagini.find(i=>i[0]===p.copertina))+'<dl class="dati">'+U.dati(p).slice(1).filter(d=>testo(d[1])).map(riga).join('')+'</dl><p class="desc">'+testo(p.descrizione)+'</p><div class="segue"><a class="pv" href="#p-'+pr.id+'">← '+testo(pr.titolo)+'<span class="g">'+esc(U.socio(pr.socio).nome)+'</span></a><a class="nx" href="#p-'+su.id+'">'+testo(su.titolo)+' →<span class="g">'+esc(U.socio(su.socio).nome)+'</span></a></div></div>'+col(tF,F)+col(tD,D)+'</article>'};
 const cv=s=>{const z=(s.cv||[]).map(x=>{const v=x.voci.filter(v=>testo(v.testo)).map(v=>'<div class="fila"><dt>'+testo(v.anni)+'</dt><dd>'+testo(v.testo)+(v.dove&&testo(v.dove)?'<span class="g">'+testo(v.dove)+'</span>':'')+'</dd></div>').join('');return v?'<div class="sez"><h3>'+testo(x.titolo)+'</h3><dl class="dati">'+v+'</dl></div>':''}).join('');return '<div class="cv">'+z+'</div>'};
-const studio=()=>'<div class="presenta lato"><p>'+testo(S.presentazione)+'</p>'+(testo(S.approccio)?'<p>'+testo(S.approccio)+'</p>':'')+'</div><div class="soci lato">'+S.soci.map(s=>'<section class="socio"><h2>'+esc(s.nome)+'</h2><p>'+testo(s.bio)+'</p>'+cv(s)+'</section>').join('')+'</div>';
 
 /* ── Anteprima che segue il cursore ── */
 const cur=document.createElement('div');cur.id='cursore';cur.hidden=true;document.body.appendChild(cur);
@@ -144,10 +145,10 @@ document.addEventListener('keydown',e=>{const pl=!e.altKey&&!e.metaKey&&!e.ctrlK
 
 function setVista(v){vista=v;try{localStorage.setItem('vista',v)}catch(e){}app.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('elenco').innerHTML=elenco();anteprime()}
 const rottaImg=h=>h.match(/^p-(.+)-img-(\d+)$/);
-function mostra(ins){let r=location.hash.slice(1);if(r==='contatti')r='studio';const m=rottaImg(r);if(m)r='p-'+m[1];document.title=S.nome;
+function mostra(ins){let r=location.hash.slice(1);if(r==='contatti'||r==='studio')r='';const m=rottaImg(r);if(m)r='p-'+m[1];document.title=S.nome;
   if(rottaPrima===''&&r!=='')scrollGriglia=scrollY;
   const yPrima=scrollY,keep=[...document.querySelectorAll('.col')].map(c=>c.scrollTop);
-  const c=r==='studio'?studio():r.startsWith('p-')?scheda(r.slice(2)):home();
+  const c=r.startsWith('p-')?scheda(r.slice(2)):home();
   app.innerHTML=testa(r)+'<main>'+c+'</main>'+(r.startsWith('p-')?'':piede());
   $('lng').onclick=()=>{U.setLingua(it()?'en':'it');mostra(true);if(aperta)disegna()};
   app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setVista(b.dataset.v));
@@ -157,7 +158,7 @@ function mostra(ins){let r=location.hash.slice(1);if(r==='contatti')r='studio';c
   else window.scrollTo(0,r===''&&rottaPrima&&rottaPrima.startsWith('p-')?scrollGriglia:0);
   rottaPrima=r}
 function daRotta(){const h=location.hash.slice(1),m=rottaImg(h);
-  if(!m){if(aperta)chiudiVista();const r=h==='contatti'?'studio':h;if(r!==rottaPrima)mostra();return}
+  if(!m){if(aperta)chiudiVista();const r=h==='contatti'||h==='studio'?'':h;if(r!==rottaPrima)mostra();return}
   const p=proj(m[1]);if(!p){if(aperta)chiudiVista();mostra();return}
   if(rottaPrima!=='p-'+p.id)mostra();
   const l=listaProgetto(p),n=Math.max(0,Math.min(l.length-1,+m[2]-1));
@@ -166,4 +167,5 @@ function daRotta(){const h=location.hash.slice(1),m=rottaImg(h);
   if(aperta)chiudiVista();
   apri(l,n,null,p)}
 addEventListener('hashchange',daRotta);mostra();daRotta();
+app.addEventListener('click',e=>{const b=e.target.closest('.persona .apri');if(!b)return;const p=b.closest('.persona'),c=$(b.getAttribute('aria-controls')),ap=!p.classList.contains('aperta');p.classList.toggle('aperta',ap);c.hidden=!ap;b.setAttribute('aria-expanded',ap)});
 })();

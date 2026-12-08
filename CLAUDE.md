@@ -21,6 +21,7 @@ Questo file è per chi modifica il codice (Claude compreso): leggerlo prima di t
   Nell'array `immagini` le foto (nomi che iniziano con foto, modello, viste, copertina) e i disegni sono due colonne separate: conta l'ordine dentro ciascun gruppo.
 - Campo `colonne` di un progetto (Palermo, Veio): due colonne con `titolo` it/en e l'elenco `immagini` in ordine (centro, poi destra).
   Senza il campo, foto al centro e disegni a destra. Didascalie vuote dove l'autore non ne ha date.
+- Home: presentazione, poi le tre persone (una colonna ciascuna, sopra i propri progetti; biografia tagliata a 4 righe, la freccia apre biografia intera e CV), poi i progetti. Non c'è più una pagina Studio separata: `#studio` porta alla home.
 - `comune.js` e `sito.js`: il motore. `stile.css`: la grafica. `img/<cartella>/`: immagini in webp, con la versione `-480` e,
   dove serve, `-alta` (elencata nel campo `alta` del progetto).
 
