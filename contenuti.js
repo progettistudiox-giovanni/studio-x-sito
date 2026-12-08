@@ -232,7 +232,7 @@ window.SITO = {
       "id": "telve",
       "nome": "Giovanni Telve",
       "bio": {
-        "it": "Si interessa al rapporto tra spazio urbano e relazioni sociali. Il suo approccio parte dalla conoscenza del luogo e dà valore al contesto e alla sua identità; dedica attenzione alla rappresentazione grafica e visuale del progetto e sostiene processi di progettazione partecipativa, che ascoltino le diverse parti coinvolte.",
+        "it": "test 1+2 jefjiooiaef",
         "en": "He is interested in the relationship between urban space and social relationships. His approach starts from an understanding of place and values context and its identity; he pays close attention to the graphic and visual representation of a project and supports participatory design processes that listen to everyone involved."
       },
       "cv": [
