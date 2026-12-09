@@ -1279,8 +1279,8 @@ window.SITO = {
       "colonne": [
         {
           "titolo": {
-            "it": "Piante e prospetti",
-            "en": "Plans and elevations"
+            "it": "Lavoro digitale",
+            "en": "Digital work"
           },
           "immagini": [
             "pianta-interrato",
@@ -1291,19 +1291,29 @@ window.SITO = {
             "prospetto-1",
             "prospetto-2",
             "prospetto-3",
-            "prospetto-4"
-          ]
-        },
-        {
-          "titolo": {
-            "it": "Appartamenti",
-            "en": "Apartments"
-          },
-          "immagini": [
+            "prospetto-4",
             "appartamento-ballatoio",
             "appartamento-linea",
             "duplex-ingresso",
             "duplex-superiore"
+          ]
+        },
+        {
+          "titolo": {
+            "it": "Lavoro analogico",
+            "en": "Analogue work"
+          },
+          "immagini": [
+            "modello-1",
+            "modello-2",
+            "modello-3",
+            "assonometria",
+            "schizzo-1",
+            "schizzo-2",
+            "schizzo-3",
+            "schizzo-4",
+            "schizzo-5",
+            "schizzo-6"
           ]
         }
       ],
@@ -1398,6 +1408,76 @@ window.SITO = {
           1112,
           "Duplex, piano superiore, 1:50",
           "Duplex, upper level, 1:50"
+        ],
+        [
+          "modello-1",
+          1112,
+          765,
+          "Modello",
+          "Model"
+        ],
+        [
+          "modello-2",
+          1112,
+          741,
+          "Modello, dettaglio delle facciate",
+          "Model, detail of the façades"
+        ],
+        [
+          "modello-3",
+          741,
+          1112,
+          "Modello sul cavalletto",
+          "Model on its trestle"
+        ],
+        [
+          "assonometria",
+          1112,
+          1048,
+          "Assonometria a colori dei tre edifici nel Sendlinger Loch",
+          "Colour axonometric view of the three buildings in the Sendlinger Loch"
+        ],
+        [
+          "schizzo-1",
+          786,
+          1112,
+          "",
+          ""
+        ],
+        [
+          "schizzo-2",
+          786,
+          1112,
+          "",
+          ""
+        ],
+        [
+          "schizzo-3",
+          1112,
+          786,
+          "",
+          ""
+        ],
+        [
+          "schizzo-4",
+          1112,
+          786,
+          "",
+          ""
+        ],
+        [
+          "schizzo-5",
+          1112,
+          786,
+          "",
+          ""
+        ],
+        [
+          "schizzo-6",
+          1112,
+          786,
+          "",
+          ""
         ]
       ],
       "mappa": "https://earth.google.com/web/search/Alramstra%C3%9Fe+14%2C+M%C3%BCnchen",
@@ -1414,7 +1494,17 @@ window.SITO = {
         "appartamento-ballatoio",
         "appartamento-linea",
         "duplex-ingresso",
-        "duplex-superiore"
+        "duplex-superiore",
+        "modello-1",
+        "modello-2",
+        "modello-3",
+        "assonometria",
+        "schizzo-1",
+        "schizzo-2",
+        "schizzo-3",
+        "schizzo-4",
+        "schizzo-5",
+        "schizzo-6"
       ]
     },
     {
