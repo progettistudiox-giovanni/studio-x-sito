@@ -1051,6 +1051,7 @@ window.SITO = {
         "en": "Synthesis Studio, Sapienza Università di Roma"
       },
       "docenti": "[Docenti]",
+      "con": "Francesca Guidi, Gaia Lequaglie",
       "descrizione": {
         "it": "[Descrizione del progetto, da scrivere con Pietro]",
         "en": "[Project description, to be written with Pietro]"
@@ -1244,17 +1245,17 @@ window.SITO = {
       ]
     },
     {
-      "id": "quadraro",
+      "id": "wohnen",
       "socio": "telve",
       "titolo": {
-        "it": "Social housing al Quadraro",
-        "en": "Social housing in the Quadraro district"
+        "it": "Alle müssen wohnen",
+        "en": "Alle müssen wohnen"
       },
       "luogo": {
-        "it": "Roma",
-        "en": "Rome"
+        "it": "Monaco di Baviera",
+        "en": "Munich"
       },
-      "anno": 2020,
+      "anno": 2025,
       "tipologia": {
         "it": "Residenziale",
         "en": "Residential"
@@ -1264,61 +1265,157 @@ window.SITO = {
         "en": "Academic"
       },
       "contesto": {
-        "it": "Sapienza Università di Roma",
-        "en": "Sapienza Università di Roma"
+        "it": "Ricerca per la tesi di laurea, TU München",
+        "en": "Thesis research, TU München"
       },
-      "docenti": "Fabrizio Toppetti",
+      "docenti": "Anne Kaestle",
+      "con": "Simon Schlereth, Laura Schieferdecker, Franka Bienstein, Hannah Essigkrug",
       "descrizione": {
-        "it": "Inserendosi in un lotto che rappresenta uno dei margini del quartiere Quadraro, il progetto si pone come ricucitura di un importante vuoto urbano attraverso la definizione di corpi abitativi e spazi pubblici urbani. Una linea spezzata di edifici a ballatoio divide il lotto in uno spazio urbano più aperto al dialogo con il contesto a sud e uno più riservato a nord. L'arredo urbano, distinto tra spazi di seduta e pocket parks, disegna un gradiente ampio di tipologie di spazio, dall'ambito quasi domestico fino ad un carattere di piazza.",
-        "en": "Set within a plot that marks one of the edges of the Quadraro district, the project positions itself as the stitching together of a significant urban void through the definition of housing blocks and urban public spaces. A broken line of gallery-access buildings divides the plot into a more open urban space in dialogue with the context to the south, and a more reserved one to the north. The urban furnishing, distinguished between seating areas and pocket parks, traces a broad gradient of spatial typologies, ranging from an almost domestic character to that of a piazza."
+        "it": "Il progetto si posiziona all'interno di Sendlinger Loch, un lotto con un cantiere sospeso, mai costruito perché gli appartamenti progettati erano troppo costosi per l'area che occupavano. Il programma è stato impostato su un'area con abitazioni ad alta densità, comprendente servizi culturali, produttivi e commerciali al piano terra. Attraverso la progettazione di tre tipologie abitative diverse (appartamenti in linea, a ballatoio e duplex) il progetto mantiene una struttura costruttiva semplice per definire appartamenti di diverse dimensioni, rispondendo a un'esigenza abitativa eterogenea per nuclei familiari da uno a quattro componenti.",
+        "en": "The project is set within Sendlinger Loch, a stalled construction site, never built because the apartments originally designed were too expensive for the area they occupied. The programme was based on a high-density housing area including cultural, productive and commercial facilities on the ground floor. Through the design of three different housing typologies (corridor apartments, gallery-access apartments and duplexes) the project keeps a simple construction system to define apartments of different sizes, responding to a heterogeneous housing need for households of one to four people."
       },
-      "cartella": "01-quadraro",
-      "copertina": "foto-1",
+      "cartella": "15-wohnen",
+      "copertina": "pianta-terra",
+      "colonne": [
+        {
+          "titolo": {
+            "it": "Piante e prospetti",
+            "en": "Plans and elevations"
+          },
+          "immagini": [
+            "pianta-interrato",
+            "pianta-terra",
+            "pianta-primo",
+            "pianta-secondo",
+            "pianta-sesto",
+            "prospetto-1",
+            "prospetto-2",
+            "prospetto-3",
+            "prospetto-4"
+          ]
+        },
+        {
+          "titolo": {
+            "it": "Appartamenti",
+            "en": "Apartments"
+          },
+          "immagini": [
+            "appartamento-ballatoio",
+            "appartamento-linea",
+            "duplex-ingresso",
+            "duplex-superiore"
+          ]
+        }
+      ],
       "immagini": [
         [
-          "foto-1",
-          732,
-          945,
-          "Modello visto dall'alto",
-          "Model seen from above"
-        ],
-        [
-          "foto-2",
-          960,
-          695,
-          "Modello visto di scorcio",
-          "Model, oblique view"
-        ],
-        [
-          "foto-3",
-          960,
-          960,
-          "Modello, viste a livello del suolo",
-          "Model, views at ground level"
-        ],
-        [
-          "disegno-1",
+          "pianta-interrato",
           1112,
-          1112,
-          "Assonometria",
-          "Axonometric view"
+          786,
+          "Piano interrato",
+          "Basement"
         ],
         [
-          "disegno-2",
+          "pianta-terra",
           1112,
-          982,
-          "Assonometria nel contesto",
-          "Axonometric view in context"
+          786,
+          "Piano terra",
+          "Ground floor"
         ],
         [
-          "disegno-3",
-          1076,
-          1043,
-          "Assonometria e piante",
-          "Axonometric view and plans"
+          "pianta-primo",
+          1112,
+          786,
+          "Primo piano",
+          "First floor"
+        ],
+        [
+          "pianta-secondo",
+          786,
+          1112,
+          "Secondo piano",
+          "Second floor"
+        ],
+        [
+          "pianta-sesto",
+          1112,
+          786,
+          "Sesto piano",
+          "Sixth floor"
+        ],
+        [
+          "prospetto-1",
+          1112,
+          786,
+          "Prospetto 1",
+          "Elevation 1"
+        ],
+        [
+          "prospetto-2",
+          1112,
+          786,
+          "Prospetto 2",
+          "Elevation 2"
+        ],
+        [
+          "prospetto-3",
+          1112,
+          786,
+          "Prospetto 3",
+          "Elevation 3"
+        ],
+        [
+          "prospetto-4",
+          1112,
+          786,
+          "Prospetto 4",
+          "Elevation 4"
+        ],
+        [
+          "appartamento-ballatoio",
+          786,
+          1112,
+          "Appartamento a ballatoio, 1:50",
+          "Gallery-access apartment, 1:50"
+        ],
+        [
+          "appartamento-linea",
+          786,
+          1112,
+          "Appartamento in linea, 1:50",
+          "Stair-access apartment, 1:50"
+        ],
+        [
+          "duplex-ingresso",
+          786,
+          1112,
+          "Duplex, piano d'ingresso, 1:50",
+          "Duplex, entrance level, 1:50"
+        ],
+        [
+          "duplex-superiore",
+          786,
+          1112,
+          "Duplex, piano superiore, 1:50",
+          "Duplex, upper level, 1:50"
         ]
       ],
-      "mappa": "https://earth.google.com/web/search/quadraro/@41.87453161,12.5496949,42.8152743a,624.34978126d,35y,10.43704314h,0.22766645t,0r/data=CiwiJgokCUVCK2NEnUVAEYcDkfbW0kRAGQ0PsT0rnS1AIf7GDxHoySRAQgIIAToDCgEwSg0I____________ARAA"
+      "mappa": "https://earth.google.com/web/search/Alramstra%C3%9Fe+14%2C+M%C3%BCnchen",
+      "alta": [
+        "pianta-interrato",
+        "pianta-terra",
+        "pianta-primo",
+        "pianta-secondo",
+        "pianta-sesto",
+        "prospetto-1",
+        "prospetto-2",
+        "prospetto-3",
+        "prospetto-4",
+        "appartamento-ballatoio",
+        "appartamento-linea",
+        "duplex-ingresso",
+        "duplex-superiore"
+      ]
     },
     {
       "id": "clementina",

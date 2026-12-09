@@ -26,6 +26,8 @@ Questo file è per chi modifica il codice (Claude compreso): leggerlo prima di t
   Senza il campo, foto al centro e disegni a destra. Didascalie vuote dove l'autore non ne ha date.
 - Home: presentazione, poi le tre persone (una colonna ciascuna, sopra i propri progetti; biografia sempre intera, da tenere entro 5 righe; la freccia a destra della biografia apre e chiude Formazione ed Esperienze di tutti e tre insieme, alla stessa altezza; la freccia resta al suo posto e si gira verso l'alto), poi i progetti. Non c'è più una pagina Studio separata: `#studio` porta alla home.
 - Immagini aperte: le frecce e i clic scorrono solo le immagini del progetto aperto e dall'ultima si torna alla prima.
+- Campo `con` di un progetto (9 dicembre 2026): i compagni dei progetti di gruppo, riga "Con" / "With" nella scheda
+  (Veio: Francesca Guidi, Gaia Lequaglie; Alle müssen wohnen: il gruppo della TU München).
 - `comune.js` e `sito.js`: il motore. `stile.css`: la grafica. `img/<cartella>/`: immagini in webp, con la versione `-480` e,
   dove serve, `-alta` (elencata nel campo `alta` del progetto).
 
@@ -42,7 +44,7 @@ Questo file è per chi modifica il codice (Claude compreso): leggerlo prima di t
 4. Collegare il dominio in Cloudflare; valutare di rinominare repository e progetto.
 5. Creare l'email dello studio e aggiungere i contatti (ora non c'è nessun recapito).
 6. Scrivere l'approccio dello studio (3-5 righe), poi riattivare o togliere i segnaposto.
-7. Aggiungere il nome del corso al progetto del Quadraro.
+7. (Il progetto del Quadraro è stato sostituito da Alle müssen wohnen il 9 dicembre 2026; i file restano in `img/01-quadraro/`.)
 8. Sostituire `icona.svg` e rifare `anteprima.jpg`.
 9. P.IVA e dati obbligatori nel piè di pagina; privacy se si aggiungono statistiche o moduli.
 10. Controllo finale sul dominio vero: computer, telefono, inglese.
