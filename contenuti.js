@@ -1283,15 +1283,22 @@ window.SITO = {
             "en": "Digital work"
           },
           "immagini": [
+            "pieni-vuoti",
+            "planimetria",
             "pianta-interrato",
             "pianta-terra",
             "pianta-primo",
             "pianta-secondo",
             "pianta-sesto",
+            "sezione-1",
+            "sezione-2",
+            "sezione-3",
             "prospetto-1",
             "prospetto-2",
             "prospetto-3",
             "prospetto-4",
+            "assonometria-costruttiva",
+            "schemi",
             "appartamento-ballatoio",
             "appartamento-linea",
             "duplex-ingresso",
@@ -1478,19 +1485,75 @@ window.SITO = {
           786,
           "",
           ""
+        ],
+        [
+          "pieni-vuoti",
+          786,
+          1112,
+          "Pieni e vuoti, 1:5000",
+          "Figure-ground plan, 1:5000"
+        ],
+        [
+          "planimetria",
+          1112,
+          786,
+          "Planimetria",
+          "Site plan"
+        ],
+        [
+          "sezione-1",
+          1112,
+          786,
+          "Sezione 1",
+          "Section 1"
+        ],
+        [
+          "sezione-2",
+          1112,
+          786,
+          "Sezione 2",
+          "Section 2"
+        ],
+        [
+          "sezione-3",
+          1112,
+          786,
+          "Sezione 3",
+          "Section 3"
+        ],
+        [
+          "assonometria-costruttiva",
+          786,
+          1112,
+          "Assonometria costruttiva",
+          "Construction axonometric view"
+        ],
+        [
+          "schemi",
+          1112,
+          786,
+          "Schemi",
+          "Diagrams"
         ]
       ],
       "mappa": "https://earth.google.com/web/search/Alramstra%C3%9Fe+14%2C+M%C3%BCnchen",
       "alta": [
+        "pieni-vuoti",
+        "planimetria",
         "pianta-interrato",
         "pianta-terra",
         "pianta-primo",
         "pianta-secondo",
         "pianta-sesto",
+        "sezione-1",
+        "sezione-2",
+        "sezione-3",
         "prospetto-1",
         "prospetto-2",
         "prospetto-3",
         "prospetto-4",
+        "assonometria-costruttiva",
+        "schemi",
         "appartamento-ballatoio",
         "appartamento-linea",
         "duplex-ingresso",
